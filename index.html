@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Castanon Café | Peruvian coffee, coming soon to Miami</title>
+<meta name="description" content="Castanon Café: single-origin Peruvian coffee and American classics made with Peruvian beans. Coming soon to Miami.">
+<meta property="og:title" content="Castanon Café">
+<meta property="og:description" content="Peruvian coffee with Miami nights. Coming soon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='50 20 200 200'%3E%3Ccircle cx='150' cy='120' r='92' fill='none' stroke='%2319c9c4' stroke-width='14'/%3E%3Cpath d='M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z' fill='%238a4b25'/%3E%3Cpath d='M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z' fill='%23c98a55'/%3E%3Cpath d='M150 100 C136 125 164 150 150 186' fill='none' stroke='%23ff3d9a' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b22);--ink:light-dark(#1f0f2b,#f7ecff);--soft:light-dark(#62506e,#cbb8da);--line:light-dark(#efe2f5,#3a2550);--card:light-dark(#fff6fb,#22112f);--esp:#22102f;--gold:#19c9c4;--red:#ff3d9a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Righteous",system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.4vw,58px);font-weight:400}
+h2,h3{font-weight:400}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--esp);color:#fff3fb;border-bottom:3px solid var(--red);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px "Righteous",system-ui,sans-serif;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:500;opacity:.9}
+nav .links a:hover{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 16px "Work Sans",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn:focus-visible,a:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.gold{background:var(--gold);color:#12081a}
+.ghost{border-color:currentColor;background:transparent;color:inherit}
+.red{background:var(--red);color:#fff}
+.hero{background:linear-gradient(180deg,#22102f 0%,#3b1450 100%);color:#fff3fb}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;max-width:34ch;margin:18px 0 26px;color:#f0d9ee}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.hero .note{color:#d9bfe2}
+.scene{width:100%;height:auto;display:block;border-radius:22px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.price{font:700 30px "Righteous",system-ui,sans-serif;color:var(--red)}
+.tag{display:inline-block;font-size:14px;color:var(--soft);margin-bottom:6px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:34px;margin-top:28px}
+.menu ul{list-style:none;margin:14px 0 0;padding:0}
+.menu li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.menu li span:first-child{flex:1}
+.menu li small{display:block;color:var(--soft);font-size:14px}
+.menu li b{font-weight:600}
+.intro{max-width:62ch;color:var(--soft);margin-top:10px}
+.why{background:linear-gradient(90deg,#ff3d9a,#ff8a3d);color:#fff}
+.why .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px;margin-top:26px}
+.why h3{margin-bottom:6px}
+.sub{background:light-dark(#e6fbfa,#0f2a31)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:26px}
+.plans .card{display:flex;flex-direction:column;gap:10px}
+.plans .btn{margin-top:auto;align-self:flex-start}
+footer{background:var(--esp);color:#f0d9ee;border-top:3px solid var(--gold)}
+footer .wrap{display:grid;gap:12px}
+footer .small{font-size:13px;color:#d9bfe2}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(prefers-reduced-motion:no-preference){.steam{animation:rise 4s ease-in-out infinite}.steam.b{animation-delay:1.3s}}
+@keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:.85}100%{transform:translateY(-18px);opacity:0}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="34" height="34" viewBox="50 20 200 200" aria-hidden="true"><circle cx="150" cy="120" r="92" fill="none" stroke="#19c9c4" stroke-width="14"/><path d="M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z" fill="#8a4b25"/><path d="M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z" fill="#c98a55"/><path d="M150 100 C136 125 164 150 150 186" fill="none" stroke="#ff3d9a" stroke-width="10" stroke-linecap="round"/></svg>Castanon Café</a>
+    <div class="links"><a href="#beans">Coffee</a><a href="#drinks">Drinks</a><a href="#our-name">Our name</a></div>
+    <a class="btn red" href="#soon" id="nav-soon">Coming soon</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag" style="color:var(--gold);font-weight:600;letter-spacing:.08em">COMING SOON TO MIAMI</span>
+      <h1>Peruvian coffee with Miami nights</h1>
+      <p class="lead">Single-origin beans from the highlands of Peru, and the American classics you love, made with the same beans.</p>
+      <div class="row">
+        <a class="btn gold" href="#drinks" id="hero-menu">See the menu</a>
+        <a class="btn ghost" href="#beans" id="hero-beans">Meet our coffees</a>
+      </div>
+    </div>
+    <svg class="scene" viewBox="0 0 640 460" role="img" aria-label="A coffee cup on a beach at sunset, with palm trees and an art deco building">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1450"/><stop offset=".55" stop-color="#ff3d9a"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+        <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe16b"/><stop offset="1" stop-color="#ff6a6a"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19c9c4"/><stop offset="1" stop-color="#0b5f73"/></linearGradient>
+        <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffd9ec"/></linearGradient>
+        <clipPath id="sunclip"><circle cx="420" cy="250" r="110"/></clipPath>
+      </defs>
+      <rect width="640" height="460" fill="url(#sky)"/>
+      <g clip-path="url(#sunclip)">
+        <rect x="300" y="140" width="240" height="120" fill="url(#sun)"/>
+        <g fill="#ff3d9a"><rect x="300" y="205" width="240" height="6"/><rect x="300" y="222" width="240" height="8"/><rect x="300" y="240" width="240" height="10"/></g>
+      </g>
+      <g>
+        <rect x="40" y="150" width="190" height="130" fill="#ffd6ea"/>
+        <rect x="40" y="150" width="190" height="130" fill="#3b1450" opacity=".12"/>
+        <path d="M100 150 V110 H170 V150" fill="#ffc2e0"/>
+        <rect x="118" y="80" width="34" height="30" fill="#ffb3d6"/>
+        <rect x="128" y="60" width="14" height="22" fill="#ffb3d6"/>
+        <g fill="#19c9c4"><rect x="58" y="175" width="40" height="22" rx="4"/><rect x="115" y="175" width="40" height="22" rx="4"/><rect x="172" y="175" width="40" height="22" rx="4"/><rect x="58" y="215" width="40" height="22" rx="4"/><rect x="115" y="215" width="40" height="22" rx="4"/><rect x="172" y="215" width="40" height="22" rx="4"/></g>
+        <rect x="50" y="250" width="170" height="6" fill="#ff3d9a"/>
+        <text x="135" y="138" text-anchor="middle" font-family="Righteous,system-ui,sans-serif" font-size="17" fill="#ff3d9a">CASTANON</text>
+      </g>
+      <rect y="285" width="640" height="80" fill="url(#sea)"/>
+      <g stroke="#ffffff" stroke-width="3" opacity=".55"><path d="M320 300 H520"/><path d="M350 318 H500"/><path d="M380 336 H470"/></g>
+      <rect y="360" width="640" height="100" fill="#ffcf8a"/>
+      <rect y="360" width="640" height="100" fill="#ff9f45" opacity=".25"/>
+      <g fill="#1f0f2b">
+        <path d="M575 470 C580 380 585 300 600 230 L607 232 C594 300 590 380 590 470Z"/>
+        <path d="M602 232 C570 210 540 215 520 232 C548 222 575 225 602 236Z"/>
+        <path d="M602 232 C590 200 565 190 545 195 C570 203 588 215 600 236Z"/>
+        <path d="M604 232 C625 205 645 205 660 215 C640 215 622 224 606 238Z"/>
+        <path d="M604 232 C632 225 655 240 665 258 C645 245 624 240 604 238Z"/>
+        <path d="M604 232 C600 210 610 190 625 180 C616 198 612 215 608 236Z"/>
+        <path d="M500 470 C506 410 512 360 524 312 L530 314 C520 360 516 410 514 470Z"/>
+        <path d="M526 313 C500 296 478 300 462 312 C484 305 506 307 526 318Z"/>
+        <path d="M526 313 C540 292 560 290 574 298 C556 300 540 307 528 318Z"/>
+        <path d="M526 313 C516 292 500 284 486 286 C504 292 516 302 524 317Z"/>
+      </g>
+      <ellipse cx="300" cy="438" rx="140" ry="14" fill="#3b1450" opacity=".35"/>
+      <path class="steam" d="M268 262 C253 238 283 222 268 198" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>
+      <path class="steam b" d="M313 262 C298 234 328 220 313 192" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>
+      <path d="M195 278 H395 L378 404 Q374 430 348 430 H242 Q216 430 212 404 Z" fill="url(#cup)"/>
+      <path d="M395 298 Q452 300 445 346 Q438 384 385 377" fill="none" stroke="#ffd9ec" stroke-width="15"/>
+      <ellipse cx="295" cy="278" rx="100" ry="15" fill="#4a2213"/>
+      <ellipse cx="295" cy="276" rx="76" ry="8" fill="#a8693f" opacity=".7"/>
+      <g fill="none" stroke-width="7"><path d="M222 330 H368" stroke="#ff3d9a"/><path d="M226 348 H364" stroke="#19c9c4"/></g>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="beans">
+  <div class="wrap">
+    <h2>Our Peruvian coffees</h2>
+    <p class="intro">Two house coffees from different Peruvian highlands, roasted in small batches with the roast date on every bag.</p>
+    <div class="grid2" style="margin-top:26px" id="bean-list"></div>
+    <p class="note">Bags of whole-bean and ground coffee are coming soon.</p>
+  </div>
+</section>
+
+<section class="band why">
+  <div class="wrap">
+    <h2>A better cup than the big chains</h2>
+    <div class="grid3" id="why-list"></div>
+  </div>
+</section>
+
+<section class="band" id="drinks">
+  <div class="wrap">
+    <h2>Coming soon to DoorDash</h2>
+    <p class="intro">Hot and iced coffee for delivery in Miami, every drink made with our Peruvian beans.</p>
+    <div class="menu" id="menu"></div>
+  </div>
+</section>
+
+<section class="band sub" id="soon">
+  <div class="wrap">
+    <h2>Coming soon</h2>
+    <p class="intro">Castanon Café is getting ready to open. Here's what's on the way.</p>
+    <div class="plans" id="soon-list"></div>
+  </div>
+</section>
+
+<section class="band" id="our-name">
+  <div class="wrap" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,48px);align-items:center">
+    <svg viewBox="0 0 200 200" role="img" aria-label="A large chestnut tree" style="width:100%;max-width:260px">
+      <circle cx="100" cy="100" r="96" fill="var(--card)" stroke="var(--red)" stroke-width="4"/>
+      <rect x="92" y="110" width="16" height="60" rx="4" fill="#7a4a2a"/>
+      <path d="M100 128 L80 112 M100 138 L122 120" stroke="#7a4a2a" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="100" cy="82" rx="62" ry="48" fill="#19c9c4"/>
+      <ellipse cx="70" cy="96" rx="30" ry="24" fill="#13a8a4"/>
+      <ellipse cx="132" cy="94" rx="30" ry="24" fill="#13a8a4"/>
+      <g fill="#8a4b25"><circle cx="84" cy="72" r="7"/><circle cx="116" cy="66" r="7"/><circle cx="104" cy="96" r="7"/><circle cx="70" cy="98" r="6"/><circle cx="136" cy="92" r="6"/></g>
+      <path d="M40 170 H160" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h2>Our name</h2>
+      <p class="intro" style="color:inherit">Castañón means “big chestnut tree.” The family name began in northern Spain, among families who lived beside a great chestnut tree, and travelled to the Americas in the 1800s.</p>
+      <p class="intro">Chestnut brown is also the colour of a good roast. Castanon Café carries that name forward with Peruvian coffee, roasted in Sunrise, Florida.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="28" height="28" viewBox="50 20 200 200" aria-hidden="true"><circle cx="150" cy="120" r="92" fill="none" stroke="#19c9c4" stroke-width="14"/><path d="M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z" fill="#8a4b25"/><path d="M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z" fill="#c98a55"/><path d="M150 100 C136 125 164 150 150 186" fill="none" stroke="#ff3d9a" stroke-width="10" stroke-linecap="round"/></svg>Castanon Café</a>
+    <p>Peruvian coffee, roasted in Sunrise, Florida. Coming soon to Miami.</p>
+    <p class="small">© 2026 Castanon Café</p>
+  </div>
+</footer>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const beans = [
+    {name:"Northern Highlands", from:"Cajamarca, Peru", notes:"Milk chocolate, brown sugar and a soft citrus finish. Great for drip and lattes.", },
+    {name:"Southern Highlands", from:"Cusco, Peru", notes:"Dark cocoa, toasted nuts and a full body. Great for espresso and cold brew.", }
+  ];
+  document.getElementById("bean-list").innerHTML = beans.map(b => `
+    <article class="card">
+      <span class="tag">${esc(b.from)} · 12 oz whole bean or ground</span>
+      <h3>${esc(b.name)}</h3>
+      <p style="margin:10px 0 14px">${esc(b.notes)}</p>
+      <span class="tag" style="color:var(--red);font-weight:600">Coming soon</span>
+    </article>`).join("");
+
+  const why = [
+    ["Single-origin Peru","Every bag and cup names its Peruvian region, where the chains mostly sell blends."],
+    ["Fresh roasts","Small batches, with the roast date printed on every bag."],
+    ["The same cup every time","Our automatic machine makes each drink to one recipe."],
+    ["Drinks you won't find at the chains","Lucuma latte and panela iced coffee, next to the American classics."]
+  ];
+  document.getElementById("why-list").innerHTML = why.map(([h,p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+
+  const menu = [
+    {title:"Peruvian favorites", items:[
+      ["Peruvian black coffee","12 oz"],
+      ["Café con leche","12 oz"],
+      ["Latte","12 oz"],
+      ["Lucuma latte","Peru's caramel-like fruit"],
+      ["Cold brew","16 oz"],
+      ["Iced latte","16 oz"]
+    ]},
+    {title:"American classics", items:[
+      ["Drip coffee","12 oz"],
+      ["Drip coffee","16 oz"],
+      ["Iced coffee","16 oz"],
+      ["Flavored latte","Vanilla, caramel or hazelnut"],
+      ["Flavored iced latte","Vanilla, caramel or hazelnut"],
+      ["Office drip box","About 10 cups"]
+    ]}
+  ];
+  document.getElementById("menu").innerHTML = menu.map(g => `
+    <div><h3>${esc(g.title)}</h3><ul>${g.items.map(([n,d]) => `<li><span><b>${esc(n)}</b><small>${esc(d)}</small></span></li>`).join("")}</ul></div>`).join("");
+
+  document.getElementById("soon-list").innerHTML = [
+    ["Coffee delivery in Miami","Peruvian favorites and American classics, delivered through DoorDash."],
+    ["Fresh beans every month","A bean subscription with freshly roasted Peruvian coffee at your door."],
+    ["Coffee for your office","Beans for your office machine, or boxes of brewed coffee for meetings."]
+  ].map(([h,p]) => `<article class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("");
+}
+</script>
+</body>
+</html>
