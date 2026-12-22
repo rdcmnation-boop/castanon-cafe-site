@@ -87,25 +87,25 @@ footer .small{font-size:13px;color:#d9bfe2}
 </style>
 </head>
 <body>
-<div class="preview" role="note">We take orders by email for now. Fill your cart, tap Send my order, then pay by card or when we deliver.</div>
+<div class="preview" role="note">Our first organic Peru roast is coming soon. Ordering opens as soon as it's ready.</div>
 <nav aria-label="Main">
   <div class="wrap">
     <a class="logo" href="index.html"><svg width="34" height="34" viewBox="50 20 200 200" aria-hidden="true"><circle cx="150" cy="120" r="92" fill="none" stroke="#19c9c4" stroke-width="14"/><path d="M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z" fill="#8a4b25"/><path d="M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z" fill="#c98a55"/><path d="M150 100 C136 125 164 150 150 186" fill="none" stroke="#ff3d9a" stroke-width="10" stroke-linecap="round"/></svg>Castanon Café</a>
-    <div class="links"><a href="index.html">Home</a><a href="index.html#story">Our story</a><a href="index.html#drinks">Drinks</a><a href="index.html#news">Get updates</a></div>
+    <div class="links"><a href="index.html">Home</a><a href="index.html#story">Our story</a><a href="index.html#news">Get updates</a></div>
     <a class="btn red" href="#cart" id="nav-cart">Cart (<span id="cart-count">0</span>)</a>
   </div>
 </nav>
 
 <section class="band" style="background:var(--gold);color:#12081a;padding-block:22px" id="offer" aria-label="Launch offer">
   <div class="wrap row" style="align-items:center;justify-content:space-between">
-    <p style="font:400 clamp(20px,2.4vw,28px) 'Righteous',system-ui,sans-serif">Launch offer: add a tasting pack for $0.99 with any bag.</p>
-    <a class="btn red" href="#tasting" id="offer-shop">See the tasting pack</a>
+    <p style="font:400 clamp(20px,2.4vw,28px) 'Righteous',system-ui,sans-serif">Launch offer: add a tasting bag for $0.99 with any 12 oz bag.</p>
+    <a class="btn red" href="#tasting" id="offer-shop">See the tasting bag</a>
   </div>
 </section>
 
 <section class="band" id="shop">
   <div class="wrap">
-    <h2>Shop our Peruvian coffees</h2>
+    <h2>Shop our organic Peruvian coffee</h2>
     <p class="intro">Roasted in small batches, with the roast date on every bag. Choose whole bean or ground.</p>
     <ul class="trust" aria-label="Our promise">
       <li><b>Roasted this week</b> in small batches, never sitting in a warehouse.</li>
@@ -117,7 +117,7 @@ footer .small{font-size:13px;color:#d9bfe2}
       <h3 id="cart-h">Your cart</h3>
       <p id="cart-empty" class="note">Your cart is empty.</p>
       <ul id="cart-list"></ul>
-      <p class="note" id="offer-line" hidden>Launch offer applied: one tasting pack for $0.99.</p>
+      <p class="note" id="offer-line" hidden>Launch offer applied: one tasting bag for $0.99.</p>
       <div class="total"><span>Subtotal</span><span id="cart-sub">$0.00</span></div>
       <label for="ship" style="display:grid;gap:4px;margin-top:12px;font-size:14px;color:var(--soft)">Delivery
         <select id="ship" style="font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px">
@@ -131,7 +131,7 @@ footer .small{font-size:13px;color:#d9bfe2}
       <p class="note">We hand-deliver in Broward and Miami-Dade ourselves, usually within two days of roasting.</p>
       <div class="row" style="margin-top:14px"><button class="btn red" id="checkout" type="button" disabled>Send my order</button></div>
       <p class="note">This opens an email to <a href="mailto:hello@castanoncafe.com">hello@castanoncafe.com</a> with your order filled in. Add your name, phone and address, then send it. We reply to confirm your total and a delivery time.</p>
-      <div class="row" style="margin-top:14px"><a class="btn gold" href="https://buy.stripe.com/cNi5kCeTv6OoaflgHwfbq00" target="_blank" rel="noopener">Pay by card</a></div>
+      <div class="row" id="pay-row" style="margin-top:14px"><a class="btn gold" href="https://buy.stripe.com/cNi5kCeTv6OoaflgHwfbq00" target="_blank" rel="noopener">Pay by card</a></div>
       <p class="note">Pay by card once we confirm your order, by entering the total from your order email. Or pay when we deliver. USPS orders are paid by card before we ship.</p>
       <div id="order-copy" hidden>
         <p class="note">If no email opened, copy your order below and send it to hello@castanoncafe.com.</p>

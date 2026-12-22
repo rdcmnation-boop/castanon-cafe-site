@@ -1,17 +1,17 @@
 {
+  const ORDERING_OPEN = false;
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const money = n => "$" + n.toFixed(2);
   const products = [
-    {id:"north", name:"Northern Highlands", from:"Cajamarca, Peru · 12 oz", notes:"Milk chocolate, brown sugar and a soft citrus finish. Great for drip and pour-over.", price:17.99, grind:true},
-    {id:"south", name:"Southern Highlands", from:"Cusco, Peru · 12 oz", notes:"Dark cocoa, toasted nuts and a full body. Great for espresso and cold brew.", price:17.99, grind:true},
-    {id:"duo", name:"The Peru Duo", from:"Both coffees · two 12 oz bags", notes:"One bag from each highland, to find your favorite.", price:33.99, grind:true},
-    {id:"tasting", name:"Tasting pack", from:"Both coffees · two 2 oz bags", notes:"Enough for a few cups of each. Just $0.99 with any bag during our launch.", price:6.99, grind:false, anchor:"tasting"}
+    {id:"north", name:"Organic Peru, Medium Roast", from:"Single-origin Peru · 12 oz", notes:"Smooth and sweet, with chocolate and a hint of tropical fruit. Great for drip, pour-over and espresso.", price:17.99, grind:true},
+    {id:"tasting", name:"Tasting bag", from:"Organic Peru · 2 oz", notes:"Enough for a few cups to share with a friend or coworker. Just $0.99 with any 12 oz bag during our launch.", price:6.99, grind:false, anchor:"tasting"}
   ];
   const grinds = ["Whole bean","Ground for drip","Ground for espresso"];
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem("castanon-cart") || "[]"); } catch (e) { cart = []; }
   if (!Array.isArray(cart)) cart = [];
+  cart = cart.filter(c => c && products.some(p => p.id === c.id));
   const save = () => { try { localStorage.setItem("castanon-cart", JSON.stringify(cart)); } catch (e) {} };
 
   if ($("shop-list")) {
@@ -22,7 +22,7 @@
         <p>${esc(p.notes)}</p>
         <span class="price">${money(p.price)}</span>
         ${p.grind ? `<label>Grind<select id="g-${p.id}">${grinds.map(g => `<option>${esc(g)}</option>`).join("")}</select></label>` : `<span class="tag">Ground for drip</span>`}
-        <button class="btn gold" type="button" data-add="${p.id}">Add to cart</button>
+        ${ORDERING_OPEN ? `<button class="btn gold" type="button" data-add="${p.id}">Add to cart</button>` : `<button class="btn gold" type="button" disabled>Coming soon</button>`}
       </article>`).join("");
   }
 
@@ -45,7 +45,8 @@
     $("cart-ship").textContent = money(ship);
     $("cart-total").textContent = money(sub + ship);
     $("cart-empty").hidden = count > 0;
-    if ($("checkout")) $("checkout").disabled = count === 0;
+    if ($("checkout")) { $("checkout").disabled = !ORDERING_OPEN || count === 0; if (!ORDERING_OPEN) $("checkout").textContent = "Ordering opens soon"; }
+    if ($("pay-row")) $("pay-row").hidden = !ORDERING_OPEN;
   };
 
   const orderText = () => {
@@ -58,7 +59,7 @@
       lines.push(`- ${c.qty} x ${p.name}${p.grind ? " (" + c.grind + ")" : ""}, ${money(p.price * c.qty)}`);
     });
     const offer = cart.some(c => c.id !== "tasting") && cart.some(c => c.id === "tasting") ? 6.99 - 0.99 : 0;
-    if (offer) { lines.push(`- Launch offer: tasting pack for $0.99, -${money(offer)}`); sub -= offer; }
+    if (offer) { lines.push(`- Launch offer: tasting bag for $0.99, -${money(offer)}`); sub -= offer; }
     const sel = $("ship");
     const ship = parseFloat(sel.value);
     const shipName = sel.options[sel.selectedIndex].text.replace(/, \$[0-9.]+$/, "").replace(/^We deliver: /, "We deliver to ");
@@ -87,7 +88,7 @@
   });
   if ($("ship")) $("ship").addEventListener("change", render);
   if ($("checkout")) $("checkout").addEventListener("click", () => {
-    if (!cart.length) return;
+    if (!ORDERING_OPEN || !cart.length) return;
     const text = orderText();
     $("order-text").value = text;
     $("order-copy").hidden = false;
@@ -113,7 +114,7 @@
   }
   if ($("why-list")) {
     $("why-list").innerHTML = [
-      ["Single-origin Peru","Every bag names its Peruvian region, where the chains mostly sell blends."],
+      ["Organic, single-origin Peru","One origin in every bag, where the chains mostly sell blends."],
       ["Small-batch roasts","Roasted a few pounds at a time in Sunrise, Florida."],
       ["Roast date on every bag","So you always know how fresh it is."],
       ["Delivered by us","Hand-delivered across Broward and Miami-Dade soon after roasting, or shipped anywhere in the US."]
