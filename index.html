@@ -82,6 +82,7 @@ footer .small{font-size:13px;color:#d9bfe2}
 .qty button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 18px "Work Sans",sans-serif;cursor:pointer}
 .total{display:flex;justify-content:space-between;font-weight:600;margin-top:6px}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
+.trust{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.trust li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}.trust b{color:var(--red)}
 .legal{font-size:13px;color:var(--soft);margin-top:18px;max-width:70ch}
 </style>
 </head>
@@ -168,6 +169,11 @@ footer .small{font-size:13px;color:#d9bfe2}
   <div class="wrap">
     <h2>Shop our Peruvian coffees</h2>
     <p class="intro">Roasted in small batches, with the roast date on every bag. Choose whole bean or ground.</p>
+    <ul class="trust" aria-label="Our promise">
+      <li><b>Roasted this week</b> in small batches, never sitting in a warehouse.</li>
+      <li><b>Roast date on every bag</b>, so you always know how fresh it is.</li>
+      <li><b>A real person answers:</b> write to <a href="mailto:hello@castanoncafe.com">hello@castanoncafe.com</a> anytime.</li>
+    </ul>
     <div class="shop" id="shop-list"></div>
     <section class="cart card" id="cart" aria-labelledby="cart-h">
       <h3 id="cart-h">Your cart</h3>
@@ -268,7 +274,6 @@ footer .small{font-size:13px;color:#d9bfe2}
   <div class="wrap">
     <a class="logo" href="#top"><svg width="28" height="28" viewBox="50 20 200 200" aria-hidden="true"><circle cx="150" cy="120" r="92" fill="none" stroke="#19c9c4" stroke-width="14"/><path d="M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z" fill="#8a4b25"/><path d="M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z" fill="#c98a55"/><path d="M150 100 C136 125 164 150 150 186" fill="none" stroke="#ff3d9a" stroke-width="10" stroke-linecap="round"/></svg>Castanon Café</a>
     <p>Peruvian coffee, roasted in Sunrise, Florida. Questions? <a href="mailto:hello@castanoncafe.com">hello@castanoncafe.com</a></p>
-    <p class="legal" style="color:#d9bfe2">Made in a cottage food operation that is not subject to Florida's food safety regulations.</p>
     <p class="small">© 2026 Castanon Café</p>
   </div>
 </footer>
