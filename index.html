@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Castanon Café | Peruvian coffee beans, roasted in Sunrise, Florida</title>
-<meta name="description" content="Castanon Café: single-origin Peruvian coffee, roasted in small batches in Sunrise, Florida. Whole bean or ground, shipped to your door.">
+<title>Castanon Café | Single-origin Peruvian coffee</title>
+<meta name="description" content="Castanon Café: single-origin Arabica from the Andes of Peru, crafted in small batches for a smooth, refined cup. Whole bean or ground, delivered across Broward and Miami-Dade.">
 <meta property="og:title" content="Castanon Café">
-<meta property="og:description" content="Peruvian coffee with Miami nights. Shop whole bean and ground coffee.">
+<meta property="og:description" content="Smooth Peruvian coffee, delivered to your door. Shop whole bean and ground coffee.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='50 20 200 200'%3E%3Ccircle cx='150' cy='120' r='92' fill='none' stroke='%2319c9c4' stroke-width='14'/%3E%3Cpath d='M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z' fill='%238a4b25'/%3E%3Cpath d='M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z' fill='%23c98a55'/%3E%3Cpath d='M150 100 C136 125 164 150 150 186' fill='none' stroke='%23ff3d9a' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Righteous&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b22);--ink:light-dark(#1f0f2b,#f7ecff);--soft:light-dark(#62506e,#cbb8da);--line:light-dark(#efe2f5,#3a2550);--card:light-dark(#fff6fb,#22112f);--esp:#22102f;--gold:#19c9c4;--red:#ff3d9a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -42,7 +42,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .note{font-size:13px;color:var(--soft);margin-top:14px}
 .hero .note{color:#d9bfe2}
-.scene{width:100%;height:auto;display:block;border-radius:22px}
+.scene{width:100%;height:auto;display:block;border-radius:22px;max-width:560px;justify-self:center}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
 .price{font:700 30px "Righteous",system-ui,sans-serif;color:var(--red)}
@@ -84,10 +84,25 @@ footer .small{font-size:13px;color:#d9bfe2}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 .trust{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.trust li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}.trust b{color:var(--red)}
 .legal{font-size:13px;color:var(--soft);margin-top:18px;max-width:70ch}
+
+:root{--bg:light-dark(#ffffff,#06142e);--ink:light-dark(#06204a,#eaf6ff);--soft:light-dark(#3d5a80,#a9c8e8);--line:light-dark(#d6ecfa,#1b3a66);--card:light-dark(#f0f9ff,#0b2147);--esp:#06204a;--gold:#5cc3f2;--red:#ff3d9a}
+h1,h2,h3,.logo,.price{font-family:Orbitron,"Righteous",system-ui,sans-serif;letter-spacing:.02em}
+h1{font-weight:800}h2,h3{font-weight:600}
+nav{background:#06204a;color:#ffffff;border-bottom:4px solid var(--red)}
+.hero{background:linear-gradient(120deg,#2f8fe3 0%,#5cc3f2 60%,#a9e4ff 100%);color:#06204a}
+.hero p.lead,.hero .note{color:#0b2e5e}
+.hero .tag{color:#06204a!important}
+.gold{background:#5cc3f2;color:#06204a}
+.why{background:#ff3d9a;color:#ffffff}
+.sub{background:light-dark(#eaf7ff,#0b2147)}
+footer{background:#06204a;color:#eaf6ff;border-top:4px solid var(--red)}
+footer .small{color:#a9c8e8}
+.preview{background:#06204a;color:#ffffff}
+.preview a{color:#a9e4ff}
 </style>
 </head>
 <body>
-<div class="preview" role="note">Our first organic Peru roast is coming soon. <a href="shop.html">See the coffee</a> and check back for ordering.</div>
+<div class="preview" role="note">Our Peru Medium Roast is coming soon. <a href="shop.html">See the coffee</a> and check back for ordering.</div>
 <nav aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top"><svg width="34" height="34" viewBox="50 20 200 200" aria-hidden="true"><circle cx="150" cy="120" r="92" fill="none" stroke="#19c9c4" stroke-width="14"/><path d="M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z" fill="#8a4b25"/><path d="M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z" fill="#c98a55"/><path d="M150 100 C136 125 164 150 150 186" fill="none" stroke="#ff3d9a" stroke-width="10" stroke-linecap="round"/></svg>Castanon Café</a>
@@ -99,68 +114,45 @@ footer .small{font-size:13px;color:#d9bfe2}
 <header class="hero band" id="top">
   <div class="wrap">
     <div>
-      <span class="tag" style="color:var(--gold);font-weight:600;letter-spacing:.08em">ROASTED IN SUNRISE, FLORIDA</span>
-      <h1>Peruvian coffee with Miami nights</h1>
-      <p class="lead">Single-origin beans from the highlands of Peru, roasted in small batches and shipped to your door.</p>
+      <span class="tag" style="font-weight:600;letter-spacing:.12em">SINGLE-ORIGIN PERU</span>
+      <h1>Smooth Peruvian coffee, delivered to your door</h1>
+      <p class="lead">Single-origin Arabica from the Andes of Peru, crafted in small batches for a smooth, refined cup.</p>
       <div class="row">
         <a class="btn gold" href="shop.html" id="hero-shop">Shop the coffee</a>
-        <a class="btn ghost" href="shop.html#tasting" id="hero-tasting">Try the tasting bag</a>
       </div>
     </div>
-    <svg class="scene" viewBox="0 0 640 460" role="img" aria-label="A coffee cup on a beach at sunset, with palm trees and an art deco building">
+    <svg class="scene" viewBox="0 0 640 460" role="img" aria-label="The Castanon Café 12 oz coffee bag: pink bag with a sky blue front, a pink Peru Medium Roast circle and a coffee valve">
       <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1450"/><stop offset=".55" stop-color="#ff3d9a"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
-        <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe16b"/><stop offset="1" stop-color="#ff6a6a"/></linearGradient>
-        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19c9c4"/><stop offset="1" stop-color="#0b5f73"/></linearGradient>
-        <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffd9ec"/></linearGradient>
-        <clipPath id="sunclip"><circle cx="420" cy="250" r="110"/></clipPath>
+        <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8fe3"/><stop offset=".6" stop-color="#5cc3f2"/><stop offset="1" stop-color="#a9e4ff"/></linearGradient>
+        <linearGradient id="pinkbag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b81a6a"/><stop offset=".12" stop-color="#ff3d9a"/><stop offset=".5" stop-color="#ff6fb5"/><stop offset=".88" stop-color="#ff3d9a"/><stop offset="1" stop-color="#b81a6a"/></linearGradient>
+        <clipPath id="faceclip"><rect x="246" y="76" width="148" height="338"/></clipPath>
       </defs>
-      <rect width="640" height="460" fill="url(#sky)"/>
-      <g clip-path="url(#sunclip)">
-        <rect x="300" y="140" width="240" height="120" fill="url(#sun)"/>
-        <g fill="#ff3d9a"><rect x="300" y="205" width="240" height="6"/><rect x="300" y="222" width="240" height="8"/><rect x="300" y="240" width="240" height="10"/></g>
+      <ellipse cx="320" cy="430" rx="150" ry="14" fill="#06204a" opacity=".18"/>
+      <rect x="230" y="40" width="180" height="384" rx="8" fill="url(#pinkbag)"/>
+      <rect x="230" y="40" width="180" height="26" rx="8" fill="#e8318b"/>
+      <rect x="240" y="70" width="160" height="3" rx="1.5" fill="#06204a" opacity=".25"/>
+      <g clip-path="url(#faceclip)">
+        <rect x="246" y="76" width="148" height="338" fill="url(#face)"/>
+        <polygon points="200,330 460,170 460,230 200,390" fill="#ffffff" opacity=".28"/>
       </g>
-      <g>
-        <rect x="40" y="150" width="190" height="130" fill="#ffd6ea"/>
-        <rect x="40" y="150" width="190" height="130" fill="#3b1450" opacity=".12"/>
-        <path d="M100 150 V110 H170 V150" fill="#ffc2e0"/>
-        <rect x="118" y="80" width="34" height="30" fill="#ffb3d6"/>
-        <rect x="128" y="60" width="14" height="22" fill="#ffb3d6"/>
-        <g fill="#19c9c4"><rect x="58" y="175" width="40" height="22" rx="4"/><rect x="115" y="175" width="40" height="22" rx="4"/><rect x="172" y="175" width="40" height="22" rx="4"/><rect x="58" y="215" width="40" height="22" rx="4"/><rect x="115" y="215" width="40" height="22" rx="4"/><rect x="172" y="215" width="40" height="22" rx="4"/></g>
-        <rect x="50" y="250" width="170" height="6" fill="#ff3d9a"/>
-        <text x="135" y="138" text-anchor="middle" font-family="Righteous,system-ui,sans-serif" font-size="17" fill="#ff3d9a">CASTANON</text>
-      </g>
-      <rect y="285" width="640" height="80" fill="url(#sea)"/>
-      <g stroke="#ffffff" stroke-width="3" opacity=".55"><path d="M320 300 H520"/><path d="M350 318 H500"/><path d="M380 336 H470"/></g>
-      <rect y="360" width="640" height="100" fill="#ffcf8a"/>
-      <rect y="360" width="640" height="100" fill="#ff9f45" opacity=".25"/>
-      <g fill="#1f0f2b">
-        <path d="M575 470 C580 380 585 300 600 230 L607 232 C594 300 590 380 590 470Z"/>
-        <path d="M602 232 C570 210 540 215 520 232 C548 222 575 225 602 236Z"/>
-        <path d="M602 232 C590 200 565 190 545 195 C570 203 588 215 600 236Z"/>
-        <path d="M604 232 C625 205 645 205 660 215 C640 215 622 224 606 238Z"/>
-        <path d="M604 232 C632 225 655 240 665 258 C645 245 624 240 604 238Z"/>
-        <path d="M604 232 C600 210 610 190 625 180 C616 198 612 215 608 236Z"/>
-        <path d="M500 470 C506 410 512 360 524 312 L530 314 C520 360 516 410 514 470Z"/>
-        <path d="M526 313 C500 296 478 300 462 312 C484 305 506 307 526 318Z"/>
-        <path d="M526 313 C540 292 560 290 574 298 C556 300 540 307 528 318Z"/>
-        <path d="M526 313 C516 292 500 284 486 286 C504 292 516 302 524 317Z"/>
-      </g>
-      <ellipse cx="300" cy="438" rx="140" ry="14" fill="#3b1450" opacity=".35"/>
-      <path class="steam" d="M268 262 C253 238 283 222 268 198" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>
-      <path class="steam b" d="M313 262 C298 234 328 220 313 192" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>
-      <path d="M195 278 H395 L378 404 Q374 430 348 430 H242 Q216 430 212 404 Z" fill="url(#cup)"/>
-      <path d="M395 298 Q452 300 445 346 Q438 384 385 377" fill="none" stroke="#ffd9ec" stroke-width="15"/>
-      <ellipse cx="295" cy="278" rx="100" ry="15" fill="#4a2213"/>
-      <ellipse cx="295" cy="276" rx="76" ry="8" fill="#a8693f" opacity=".7"/>
-      <g fill="none" stroke-width="7"><path d="M222 330 H368" stroke="#ff3d9a"/><path d="M226 348 H364" stroke="#19c9c4"/></g>
+      <circle cx="320" cy="98" r="11" fill="#e8318b"/><circle cx="320" cy="98" r="5" fill="#a3155c"/>
+      <g transform="translate(266 122) scale(.16)"><circle cx="150" cy="120" r="92" fill="none" stroke="#19c9c4" stroke-width="14"/><path d="M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z" fill="#8a4b25"/><path d="M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z" fill="#c98a55"/><path d="M150 100 C136 125 164 150 150 186" fill="none" stroke="#ff3d9a" stroke-width="10" stroke-linecap="round"/></g>
+      <text x="337" y="149" text-anchor="middle" font-family="Orbitron,Arial Black,sans-serif" font-weight="800" font-size="12.5" fill="#06204a" letter-spacing=".6">CASTANON CAFÉ</text>
+      <circle cx="320" cy="256" r="66" fill="#ffffff"/><circle cx="320" cy="256" r="64" fill="#19c9c4"/><circle cx="320" cy="256" r="60" fill="#ff3d9a"/>
+      <text x="320" y="226" text-anchor="middle" font-family="Orbitron,Arial,sans-serif" font-weight="600" font-size="7" fill="#ffffff" letter-spacing="1.5">SINGLE ORIGIN</text>
+      <text x="320" y="258" text-anchor="middle" font-family="Orbitron,Arial Black,sans-serif" font-weight="800" font-size="27" fill="#ffffff" letter-spacing="1.5">PERU</text>
+      <text x="320" y="275" text-anchor="middle" font-family="Orbitron,Arial,sans-serif" font-weight="600" font-size="8" fill="#ffffff" letter-spacing="1.6">MEDIUM ROAST</text>
+      <g fill="none" stroke="#ffffff" stroke-width="1.2"><circle cx="310" cy="287" r="3"/><circle cx="330" cy="287" r="3"/></g><circle cx="320" cy="287" r="3.6" fill="#ffffff"/>
+      <text x="320" y="382" text-anchor="middle" font-family="Work Sans,Arial,sans-serif" font-weight="600" font-size="9.5" fill="#06204a" letter-spacing="1">100% ARABICA COFFEE</text>
+      <text x="320" y="396" text-anchor="middle" font-family="Work Sans,Arial,sans-serif" font-size="8.5" fill="#06204a" letter-spacing=".6">NET WT 12 OZ (340 g)</text>
+      <g transform="translate(140 420) rotate(-20)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g><g transform="translate(168 428) rotate(15)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g><g transform="translate(195 418) rotate(40)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g><g transform="translate(158 404) rotate(70)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g><g transform="translate(120 430) rotate(5)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g><g transform="translate(470 424) rotate(-35)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g><g transform="translate(498 416) rotate(20)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g><g transform="translate(484 432) rotate(60)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g>
     </svg>
   </div>
 </header>
 
-<section class="band" style="background:var(--gold);color:#12081a;padding-block:22px" id="offer" aria-label="Launch offer">
+<section class="band" style="background:var(--gold);color:#06204a;padding-block:22px" id="offer" aria-label="Price">
   <div class="wrap row" style="align-items:center;justify-content:space-between">
-    <p style="font:400 clamp(20px,2.4vw,28px) 'Righteous',system-ui,sans-serif">Launch offer: add a tasting bag for $0.99 with any 12 oz bag.</p>
+    <p style="font:600 clamp(18px,2.2vw,26px) Orbitron,'Righteous',system-ui,sans-serif;color:#06204a">Single-origin Peru, 12 oz for $12.95. Castanon Club members pay $9.95 with free delivery.</p>
     <a class="btn red" href="shop.html" id="offer-shop">Shop now</a>
   </div>
 </section>
@@ -168,10 +160,18 @@ footer .small{font-size:13px;color:#d9bfe2}
 <section class="band" id="coffees">
   <div class="wrap">
     <h2>Meet our coffee</h2>
-    <p class="intro">One organic, single-origin Peruvian coffee, roasted fresh in small batches in Sunrise.</p>
+    <p class="intro">One single-origin Peruvian coffee, crafted in small batches.</p>
     <div class="grid2" style="margin-top:26px">
-      <article class="card"><span class="tag">Single-origin Peru · 12 oz</span><h3>Organic Peru, Medium Roast</h3><p style="margin:10px 0 14px">Smooth and sweet, with chocolate and a hint of tropical fruit. Roasted this week, with the roast date on every bag.</p><a class="btn gold" href="shop.html">Shop for $17.99</a></article>
+      <article class="card"><span class="tag">Single-origin Peru · 12 oz</span><h3>Peru, Medium Roast</h3><p style="margin:10px 0 14px">Smooth body with chocolate and a hint of tropical fruit. 100% Arabica, whole bean or ground.</p><a class="btn gold" href="shop.html">Shop for $12.95</a><p class="note">Castanon Club members: $9.95 with free delivery. <a href="#club">How it works</a></p></article>
     </div>
+  </div>
+</section>
+
+<section class="band sub" id="club" aria-labelledby="club-h">
+  <div class="wrap" style="max-width:820px">
+    <h2 id="club-h">Castanon Club</h2>
+    <p class="intro" style="color:inherit">$5.95 a month. Every 12 oz bag is $9.95 instead of $12.95, with free delivery across Broward and Miami-Dade.</p>
+    <div class="row" style="margin-top:16px"><button class="btn red" type="button" disabled>Joining opens soon</button></div>
   </div>
 </section>
 
@@ -185,17 +185,16 @@ footer .small{font-size:13px;color:#d9bfe2}
 <section class="band" id="story">
   <div class="wrap grid2" style="align-items:start">
     <div>
-      <h2>From the Peruvian highlands to Sunrise</h2>
-      <p class="intro" style="color:inherit">Peru grows some of the smoothest coffee in the world, high in the Andes, yet most of it disappears into blends. Castanon Café keeps it single-origin and roasts it fresh every week, so you taste it at its best.</p>
-      <p class="intro">We roast a few pounds at a time in Sunrise, Florida, print the roast date on every bag, and send it out fresh.</p>
+      <h2>From the Andes of Peru to your door</h2>
+      <p class="intro" style="color:inherit">Peru grows some of the smoothest coffee in the world, high in the Andes, yet most of it disappears into blends. Castanon Café keeps it single-origin, so you taste Peru in every cup.</p>
+      <p class="intro">Every bag is crafted in small batches and delivered across Broward and Miami-Dade.</p>
     </div>
     <div class="card">
       <h3>Brew it like we do</h3>
       <ul style="margin:12px 0 0;padding-left:20px;display:grid;gap:8px">
-        <li><b>Drip:</b> 2 tablespoons of ground coffee for every 6 oz of water.</li>
+        <li><b>Coffee maker:</b> 2 tablespoons of ground coffee for every 6 oz of water.</li>
         <li><b>Cold brew:</b> 1 cup of coarse grounds to 4 cups of cold water, 16 hours in the fridge, then strain.</li>
-        <li><b>Espresso:</b> Organic Peru, finely ground, about 18 grams a shot.</li>
-        <li><b>Keep it fresh:</b> a sealed bag, away from heat, used within a month of the roast date.</li>
+        <li><b>Espresso:</b> Peru Medium Roast, finely ground, about 18 grams a shot.</li>
       </ul>
     </div>
   </div>
@@ -204,7 +203,7 @@ footer .small{font-size:13px;color:#d9bfe2}
 <section class="band sub" id="news">
   <div class="wrap" style="max-width:720px">
     <h2>Get the first roast</h2>
-    <p class="intro">Join the list for new roasts, launch offers and the day coffee delivery starts in Miami.</p>
+    <p class="intro">Join the list to hear the day ordering opens.</p>
     <form id="news-form" class="row" style="margin-top:18px">
       <label for="news-email" style="flex-basis:100%;font-size:14px;color:var(--soft)">Email</label>
       <input id="news-email" type="email" autocomplete="email" required placeholder="you@example.com" style="flex:1 1 240px;min-height:46px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit">
@@ -229,7 +228,7 @@ footer .small{font-size:13px;color:#d9bfe2}
     <div>
       <h2>Our name</h2>
       <p class="intro" style="color:inherit">Castañón means “big chestnut tree.” The family name began in northern Spain, among families who lived beside a great chestnut tree, and travelled to the Americas in the 1800s.</p>
-      <p class="intro">Chestnut brown is also the colour of a good roast. Castanon Café carries that name forward with Peruvian coffee, roasted in Sunrise, Florida.</p>
+      <p class="intro">Chestnut brown is also the colour of a good roast. Castanon Café carries that name forward with Peruvian coffee.</p>
     </div>
   </div>
 </section>
@@ -237,7 +236,7 @@ footer .small{font-size:13px;color:#d9bfe2}
 <footer class="band">
   <div class="wrap">
     <a class="logo" href="#top"><svg width="28" height="28" viewBox="50 20 200 200" aria-hidden="true"><circle cx="150" cy="120" r="92" fill="none" stroke="#19c9c4" stroke-width="14"/><path d="M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z" fill="#8a4b25"/><path d="M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z" fill="#c98a55"/><path d="M150 100 C136 125 164 150 150 186" fill="none" stroke="#ff3d9a" stroke-width="10" stroke-linecap="round"/></svg>Castanon Café</a>
-    <p>Peruvian coffee, roasted in Sunrise, Florida. Questions? <a href="mailto:hello@castanoncafe.com">hello@castanoncafe.com</a></p>
+    <p>Peruvian coffee, delivered across Broward and Miami-Dade. Questions? <a href="mailto:hello@castanoncafe.com">hello@castanoncafe.com</a></p>
     <p class="small">© 2026 Castanon Café</p>
   </div>
 </footer>

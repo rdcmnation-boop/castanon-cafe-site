@@ -4,10 +4,12 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const money = n => "$" + n.toFixed(2);
   const products = [
-    {id:"north", name:"Organic Peru, Medium Roast", from:"Single-origin Peru · 12 oz", notes:"Smooth and sweet, with chocolate and a hint of tropical fruit. Great for drip, pour-over and espresso.", price:17.99, grind:true},
-    {id:"tasting", name:"Tasting bag", from:"Organic Peru · 2 oz", notes:"Enough for a few cups to share with a friend or coworker. Just $0.99 with any 12 oz bag during our launch.", price:6.99, grind:false, anchor:"tasting"}
+    {id:"north", name:"Peru, Medium Roast", from:"Single-origin Peru · 12 oz", notes:"Smooth body with chocolate and a hint of tropical fruit. Made for your coffee maker, pour-over or espresso.", price:12.95, member:9.95, grind:true}
   ];
-  const grinds = ["Whole bean","Ground for drip","Ground for espresso"];
+  const isMember = () => !!($("member") && $("member").checked);
+  const priceOf = p => (isMember() && p.member) ? p.member : p.price;
+  const shipCost = () => { const v = parseFloat($("ship").value); return (isMember() && v !== 6.95) ? 0 : v; };
+  const grinds = ["Whole bean","Ground for coffee makers","Ground for espresso"];
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem("castanon-cart") || "[]"); } catch (e) { cart = []; }
   if (!Array.isArray(cart)) cart = [];
@@ -20,8 +22,8 @@
         <span class="tag">${esc(p.from)}</span>
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.notes)}</p>
-        <span class="price">${money(p.price)}</span>
-        ${p.grind ? `<label>Grind<select id="g-${p.id}">${grinds.map(g => `<option>${esc(g)}</option>`).join("")}</select></label>` : `<span class="tag">Ground for drip</span>`}
+        <span class="price">${money(p.price)}</span>${p.member ? `<span class="tag">Castanon Club members: ${money(p.member)} with free delivery</span>` : ""}
+        ${p.grind ? `<label>Grind<select id="g-${p.id}">${grinds.map(g => `<option>${esc(g)}</option>`).join("")}</select></label>` : `<span class="tag">Ground for coffee makers</span>`}
         ${ORDERING_OPEN ? `<button class="btn gold" type="button" data-add="${p.id}">Add to cart</button>` : `<button class="btn gold" type="button" disabled>Coming soon</button>`}
       </article>`).join("");
   }
@@ -33,15 +35,12 @@
     $("cart-list").innerHTML = cart.map((c, i) => {
       const p = products.find(x => x.id === c.id);
       if (!p) return "";
-      return `<li><span><b>${esc(p.name)}</b><br><small>${esc(c.grind)} · ${money(p.price)} each</small></span>
+      return `<li><span><b>${esc(p.name)}</b><br><small>${esc(c.grind)} · ${money(priceOf(p))} each</small></span>
         <span class="qty"><button type="button" aria-label="One less ${esc(p.name)}" data-dec="${i}">−</button><span>${c.qty}</span><button type="button" aria-label="One more ${esc(p.name)}" data-inc="${i}">+</button></span></li>`;
     }).join("");
-    let sub = cart.reduce((a, c) => { const p = products.find(x => x.id === c.id); return a + (p ? p.price * c.qty : 0); }, 0);
-    const offer = cart.some(c => c.id !== "tasting") && cart.some(c => c.id === "tasting") ? 6.99 - 0.99 : 0;
-    sub -= offer;
-    $("offer-line").hidden = !offer;
+    const sub = cart.reduce((a, c) => { const p = products.find(x => x.id === c.id); return a + (p ? priceOf(p) * c.qty : 0); }, 0);
     $("cart-sub").textContent = money(sub);
-    const ship = count > 0 ? parseFloat($("ship").value) : 0;
+    const ship = count > 0 ? shipCost() : 0;
     $("cart-ship").textContent = money(ship);
     $("cart-total").textContent = money(sub + ship);
     $("cart-empty").hidden = count > 0;
@@ -55,14 +54,13 @@
     cart.forEach(c => {
       const p = products.find(x => x.id === c.id);
       if (!p) return;
-      sub += p.price * c.qty;
-      lines.push(`- ${c.qty} x ${p.name}${p.grind ? " (" + c.grind + ")" : ""}, ${money(p.price * c.qty)}`);
+      sub += priceOf(p) * c.qty;
+      lines.push(`- ${c.qty} x ${p.name}${p.grind ? " (" + c.grind + ")" : ""}, ${money(priceOf(p) * c.qty)}`);
     });
-    const offer = cart.some(c => c.id !== "tasting") && cart.some(c => c.id === "tasting") ? 6.99 - 0.99 : 0;
-    if (offer) { lines.push(`- Launch offer: tasting bag for $0.99, -${money(offer)}`); sub -= offer; }
+    if (isMember()) lines.push("- Castanon Club member: yes");
     const sel = $("ship");
-    const ship = parseFloat(sel.value);
-    const shipName = sel.options[sel.selectedIndex].text.replace(/, \$[0-9.]+$/, "").replace(/^We deliver: /, "We deliver to ");
+    const ship = shipCost();
+    const shipName = sel.options[sel.selectedIndex].text.replace(/, \$[0-9.]+$/, "").replace(/^We deliver: /, "We deliver to ") + (ship === 0 ? " (free for members)" : "");
     lines.push("", `Subtotal: ${money(sub)}`, `Delivery: ${shipName}, ${money(ship)}`, `Total: ${money(sub + ship)}`, "",
       "Name:", "Phone:", "Delivery address:", "Best day and time:", "", "I'll pay: by card / when you deliver", "", "Thank you!");
     return lines.join("\n");
@@ -74,7 +72,7 @@
     if (t.dataset.add) {
       const p = products.find(x => x.id === t.dataset.add);
       const sel = $("g-" + p.id);
-      const grind = sel ? sel.value : "Ground for drip";
+      const grind = sel ? sel.value : "Ground for coffee makers";
       const found = cart.find(c => c.id === p.id && c.grind === grind);
       if (found) found.qty += 1; else cart.push({id:p.id, grind, qty:1});
       save(); render();
@@ -87,6 +85,7 @@
     }
   });
   if ($("ship")) $("ship").addEventListener("change", render);
+  if ($("member")) $("member").addEventListener("change", render);
   if ($("checkout")) $("checkout").addEventListener("click", () => {
     if (!ORDERING_OPEN || !cart.length) return;
     const text = orderText();
@@ -114,10 +113,9 @@
   }
   if ($("why-list")) {
     $("why-list").innerHTML = [
-      ["Organic, single-origin Peru","One origin in every bag, where the chains mostly sell blends."],
-      ["Small-batch roasts","Roasted a few pounds at a time in Sunrise, Florida."],
-      ["Roast date on every bag","So you always know how fresh it is."],
-      ["Delivered by us","Hand-delivered across Broward and Miami-Dade soon after roasting, or shipped anywhere in the US."]
+      ["Single-origin Peru","100% Arabica from the Andes, where the chains mostly sell blends."],
+      ["Small batches","Crafted a few pounds at a time for a smooth, refined cup."],
+            ["Delivered to your door","Across Broward and Miami-Dade, or shipped anywhere in the US."]
     ].map(([h,p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
   }
   if ($("soon-list")) {

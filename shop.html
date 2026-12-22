@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shop | Castanon Café Peruvian coffee</title>
-<meta name="description" content="Castanon Café: single-origin Peruvian coffee, roasted in small batches in Sunrise, Florida. Whole bean or ground, shipped to your door.">
+<meta name="description" content="Castanon Café: single-origin Arabica from the Andes of Peru, crafted in small batches for a smooth, refined cup. Whole bean or ground, delivered across Broward and Miami-Dade.">
 <meta property="og:title" content="Castanon Café">
-<meta property="og:description" content="Peruvian coffee with Miami nights. Shop whole bean and ground coffee.">
+<meta property="og:description" content="Smooth Peruvian coffee, delivered to your door. Shop whole bean and ground coffee.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='50 20 200 200'%3E%3Ccircle cx='150' cy='120' r='92' fill='none' stroke='%2319c9c4' stroke-width='14'/%3E%3Cpath d='M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z' fill='%238a4b25'/%3E%3Cpath d='M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z' fill='%23c98a55'/%3E%3Cpath d='M150 100 C136 125 164 150 150 186' fill='none' stroke='%23ff3d9a' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Righteous&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b22);--ink:light-dark(#1f0f2b,#f7ecff);--soft:light-dark(#62506e,#cbb8da);--line:light-dark(#efe2f5,#3a2550);--card:light-dark(#fff6fb,#22112f);--esp:#22102f;--gold:#19c9c4;--red:#ff3d9a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -84,10 +84,25 @@ footer .small{font-size:13px;color:#d9bfe2}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 .trust{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.trust li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}.trust b{color:var(--red)}
 .legal{font-size:13px;color:var(--soft);margin-top:18px;max-width:70ch}
+
+:root{--bg:light-dark(#ffffff,#06142e);--ink:light-dark(#06204a,#eaf6ff);--soft:light-dark(#3d5a80,#a9c8e8);--line:light-dark(#d6ecfa,#1b3a66);--card:light-dark(#f0f9ff,#0b2147);--esp:#06204a;--gold:#5cc3f2;--red:#ff3d9a}
+h1,h2,h3,.logo,.price{font-family:Orbitron,"Righteous",system-ui,sans-serif;letter-spacing:.02em}
+h1{font-weight:800}h2,h3{font-weight:600}
+nav{background:#06204a;color:#ffffff;border-bottom:4px solid var(--red)}
+.hero{background:linear-gradient(120deg,#2f8fe3 0%,#5cc3f2 60%,#a9e4ff 100%);color:#06204a}
+.hero p.lead,.hero .note{color:#0b2e5e}
+.hero .tag{color:#06204a!important}
+.gold{background:#5cc3f2;color:#06204a}
+.why{background:#ff3d9a;color:#ffffff}
+.sub{background:light-dark(#eaf7ff,#0b2147)}
+footer{background:#06204a;color:#eaf6ff;border-top:4px solid var(--red)}
+footer .small{color:#a9c8e8}
+.preview{background:#06204a;color:#ffffff}
+.preview a{color:#a9e4ff}
 </style>
 </head>
 <body>
-<div class="preview" role="note">Our first organic Peru roast is coming soon. Ordering opens as soon as it's ready.</div>
+<div class="preview" role="note">Our Peru Medium Roast is coming soon. Ordering opens as soon as it's ready.</div>
 <nav aria-label="Main">
   <div class="wrap">
     <a class="logo" href="index.html"><svg width="34" height="34" viewBox="50 20 200 200" aria-hidden="true"><circle cx="150" cy="120" r="92" fill="none" stroke="#19c9c4" stroke-width="14"/><path d="M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z" fill="#8a4b25"/><path d="M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z" fill="#c98a55"/><path d="M150 100 C136 125 164 150 150 186" fill="none" stroke="#ff3d9a" stroke-width="10" stroke-linecap="round"/></svg>Castanon Café</a>
@@ -96,20 +111,21 @@ footer .small{font-size:13px;color:#d9bfe2}
   </div>
 </nav>
 
-<section class="band" style="background:var(--gold);color:#12081a;padding-block:22px" id="offer" aria-label="Launch offer">
+<section class="band" style="background:var(--gold);color:#06204a;padding-block:22px" id="offer" aria-label="Price">
   <div class="wrap row" style="align-items:center;justify-content:space-between">
-    <p style="font:400 clamp(20px,2.4vw,28px) 'Righteous',system-ui,sans-serif">Launch offer: add a tasting bag for $0.99 with any 12 oz bag.</p>
-    <a class="btn red" href="#tasting" id="offer-shop">See the tasting bag</a>
+    <p style="font:600 clamp(18px,2.2vw,26px) Orbitron,'Righteous',system-ui,sans-serif;color:#06204a">Single-origin Peru, 12 oz for $12.95. Castanon Club members pay $9.95 with free delivery.</p>
+    <a class="btn red" href="#shop-list" id="offer-shop">See the coffee</a>
   </div>
 </section>
 
 <section class="band" id="shop">
   <div class="wrap">
-    <h2>Shop our organic Peruvian coffee</h2>
-    <p class="intro">Roasted in small batches, with the roast date on every bag. Choose whole bean or ground.</p>
+    <h2>Shop our Peruvian coffee</h2>
+    <p class="intro">Single-origin Arabica from the Andes of Peru, crafted in small batches. Choose whole bean or ground.</p>
     <ul class="trust" aria-label="Our promise">
-      <li><b>Roasted this week</b> in small batches, never sitting in a warehouse.</li>
-      <li><b>Roast date on every bag</b>, so you always know how fresh it is.</li>
+      <li><b>Castanon Club:</b> $5.95 a month for $9.95 bags and free delivery in Broward and Miami-Dade.</li>
+      <li><b>Single-origin Peru</b>, never a blend.</li>
+      <li><b>Delivered to your door</b> across Broward and Miami-Dade.</li>
       <li><b>A real person answers:</b> write to <a href="mailto:hello@castanoncafe.com">hello@castanoncafe.com</a> anytime.</li>
     </ul>
     <div class="shop" id="shop-list"></div>
@@ -117,7 +133,7 @@ footer .small{font-size:13px;color:#d9bfe2}
       <h3 id="cart-h">Your cart</h3>
       <p id="cart-empty" class="note">Your cart is empty.</p>
       <ul id="cart-list"></ul>
-      <p class="note" id="offer-line" hidden>Launch offer applied: one tasting bag for $0.99.</p>
+      <label style="display:flex;gap:10px;align-items:center;margin-top:12px;font-size:15px"><input type="checkbox" id="member" style="width:22px;height:22px"> I'm a Castanon Club member: $9.95 bags and free delivery in Broward and Miami-Dade</label>
       <div class="total"><span>Subtotal</span><span id="cart-sub">$0.00</span></div>
       <label for="ship" style="display:grid;gap:4px;margin-top:12px;font-size:14px;color:var(--soft)">Delivery
         <select id="ship" style="font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px">
@@ -128,7 +144,7 @@ footer .small{font-size:13px;color:#d9bfe2}
         </select></label>
       <div class="total" style="font-weight:400"><span>Delivery</span><span id="cart-ship">$0.00</span></div>
       <div class="total" style="font-size:18px"><span>Total</span><span id="cart-total">$0.00</span></div>
-      <p class="note">We hand-deliver in Broward and Miami-Dade ourselves, usually within two days of roasting.</p>
+      <p class="note">We deliver across Broward and Miami-Dade, usually within two days.</p>
       <div class="row" style="margin-top:14px"><button class="btn red" id="checkout" type="button" disabled>Send my order</button></div>
       <p class="note">This opens an email to <a href="mailto:hello@castanoncafe.com">hello@castanoncafe.com</a> with your order filled in. Add your name, phone and address, then send it. We reply to confirm your total and a delivery time.</p>
       <div class="row" id="pay-row" style="margin-top:14px"><a class="btn gold" href="https://buy.stripe.com/cNi5kCeTv6OoaflgHwfbq00" target="_blank" rel="noopener">Pay by card</a></div>
@@ -145,7 +161,7 @@ footer .small{font-size:13px;color:#d9bfe2}
 <footer class="band">
   <div class="wrap">
     <a class="logo" href="index.html"><svg width="28" height="28" viewBox="50 20 200 200" aria-hidden="true"><circle cx="150" cy="120" r="92" fill="none" stroke="#19c9c4" stroke-width="14"/><path d="M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z" fill="#8a4b25"/><path d="M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z" fill="#c98a55"/><path d="M150 100 C136 125 164 150 150 186" fill="none" stroke="#ff3d9a" stroke-width="10" stroke-linecap="round"/></svg>Castanon Café</a>
-    <p>Peruvian coffee, roasted in Sunrise, Florida. Questions? <a href="mailto:hello@castanoncafe.com">hello@castanoncafe.com</a></p>
+    <p>Peruvian coffee, delivered across Broward and Miami-Dade. Questions? <a href="mailto:hello@castanoncafe.com">hello@castanoncafe.com</a></p>
     <p class="small">© 2026 Castanon Café</p>
   </div>
 </footer>
