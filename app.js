@@ -63,7 +63,7 @@
     const ship = parseFloat(sel.value);
     const shipName = sel.options[sel.selectedIndex].text.replace(/, \$[0-9.]+$/, "").replace(/^We deliver: /, "We deliver to ");
     lines.push("", `Subtotal: ${money(sub)}`, `Delivery: ${shipName}, ${money(ship)}`, `Total: ${money(sub + ship)}`, "",
-      "Name:", "Phone:", "Delivery address:", "Best day and time:", "", "Thank you!");
+      "Name:", "Phone:", "Delivery address:", "Best day and time:", "", "I'll pay: by card / when you deliver", "", "Thank you!");
     return lines.join("\n");
   };
 
