@@ -45,6 +45,26 @@
     $("cart-ship").textContent = money(ship);
     $("cart-total").textContent = money(sub + ship);
     $("cart-empty").hidden = count > 0;
+    if ($("checkout")) $("checkout").disabled = count === 0;
+  };
+
+  const orderText = () => {
+    const lines = ["Hi Castanon Café, I'd like to order:", ""];
+    let sub = 0;
+    cart.forEach(c => {
+      const p = products.find(x => x.id === c.id);
+      if (!p) return;
+      sub += p.price * c.qty;
+      lines.push(`- ${c.qty} x ${p.name}${p.grind ? " (" + c.grind + ")" : ""}, ${money(p.price * c.qty)}`);
+    });
+    const offer = cart.some(c => c.id !== "tasting") && cart.some(c => c.id === "tasting") ? 6.99 - 0.99 : 0;
+    if (offer) { lines.push(`- Launch offer: tasting pack for $0.99, -${money(offer)}`); sub -= offer; }
+    const sel = $("ship");
+    const ship = parseFloat(sel.value);
+    const shipName = sel.options[sel.selectedIndex].text.replace(/, \$[0-9.]+$/, "").replace(/^We deliver: /, "We deliver to ");
+    lines.push("", `Subtotal: ${money(sub)}`, `Delivery: ${shipName}, ${money(ship)}`, `Total: ${money(sub + ship)}`, "",
+      "Name:", "Phone:", "Delivery address:", "Best day and time:", "", "Thank you!");
+    return lines.join("\n");
   };
 
   document.addEventListener("click", e => {
@@ -66,6 +86,20 @@
     }
   });
   if ($("ship")) $("ship").addEventListener("change", render);
+  if ($("checkout")) $("checkout").addEventListener("click", () => {
+    if (!cart.length) return;
+    const text = orderText();
+    $("order-text").value = text;
+    $("order-copy").hidden = false;
+    window.location.href = "mailto:hello@castanoncafe.com?subject=" + encodeURIComponent("Castanon Café order") + "&body=" + encodeURIComponent(text);
+  });
+  if ($("copy-order")) $("copy-order").addEventListener("click", e => {
+    const t = $("order-text");
+    t.select();
+    const done = () => { e.target.textContent = "Copied"; setTimeout(() => { e.target.textContent = "Copy my order"; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(done, () => { document.execCommand("copy"); done(); });
+    else { document.execCommand("copy"); done(); }
+  });
   if ($("news-form")) $("news-form").addEventListener("submit", e => e.preventDefault());
   render();
 
