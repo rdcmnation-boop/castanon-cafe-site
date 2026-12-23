@@ -8,7 +8,7 @@
   ];
   const priceOf = p => p.price;
   const isMember = () => !!($("member") && $("member").checked);
-  const isUSPS = () => { const o = $("ship").selectedOptions[0]; return !!(o && o.dataset.ship === "usps"); };
+  const isUSPS = () => { const o = $("ship").selectedOptions[0]; return !!(o && o.dataset.ship); };
   const shipCost = () => (isMember() && !isUSPS()) ? 0 : (parseFloat($("ship").value) || 0);
   const grinds = ["Ground for coffee makers"];
   let cart = [];
