@@ -2,11 +2,11 @@
   const ORDERING_OPEN = false;
   // Stripe Payment Links from the RDCM NATION, INC. Stripe account. Paste each link here; no secret keys go on the site.
   const STRIPE_LINKS = {
-    pickup: "",          // bag $9.95, free pickup in Sunrise
-    delivery: "",        // bag $9.95 + $7.95 same-day delivery (Broward, Miami-Dade, Palm Beach)
-    memberDelivery: "",  // bag $9.95, free delivery for Castanon Club members
-    usps: "",            // bag $9.95 + $7.95 USPS shipping
-    club: ""             // Castanon Club, $5.95 a month subscription
+    pickup: "https://buy.stripe.com/3cIaEZ1rq2es2bt1n4aR200",          // bag $9.95, free pickup in Sunrise
+    delivery: "https://buy.stripe.com/6oUaEZ8TS7yM9DV5DkaR201",        // bag $9.95 + $7.95 same-day delivery (Broward, Miami-Dade, Palm Beach)
+    memberDelivery: "https://buy.stripe.com/6oU9AV0nm6uI7vNd5MaR202",  // bag $9.95, free delivery for Castanon Club members
+    usps: "https://buy.stripe.com/4gMaEZ8TS06k9DV8PwaR203",            // bag $9.95 + $7.95 USPS shipping
+    club: "https://buy.stripe.com/6oU3cxfigg5i3fxe9QaR204"             // Castanon Club, $5.95 a month subscription
   };
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
