@@ -4,11 +4,10 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const money = n => "$" + n.toFixed(2);
   const products = [
-    {id:"north", name:"Peru, Medium Roast", from:"Single-origin Peru · 12 oz", notes:"Smooth body with chocolate and a hint of tropical fruit. Ground for your drip coffee maker.", price:12.95, member:9.95, grind:false}
+    {id:"north", name:"Peru, Medium Roast", from:"Single-origin Peru · 12 oz", notes:"Smooth body with chocolate and a hint of tropical fruit. Ground for your drip coffee maker.", price:9.95, grind:false}
   ];
-  const isMember = () => !!($("member") && $("member").checked);
-  const priceOf = p => (isMember() && p.member) ? p.member : p.price;
-  const shipCost = () => { const v = parseFloat($("ship").value); return (isMember() && v !== 6.95) ? 0 : v; };
+  const priceOf = p => p.price;
+  const shipCost = () => parseFloat($("ship").value) || 0;
   const grinds = ["Ground for coffee makers"];
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem("castanon-cart") || "[]"); } catch (e) { cart = []; }
@@ -22,7 +21,7 @@
         <span class="tag">${esc(p.from)}</span>
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.notes)}</p>
-        <span class="price">${money(p.price)}</span>${p.member ? `<span class="tag">Castanon Club members: ${money(p.member)} with free delivery</span>` : ""}
+        <span class="price">${money(p.price)}</span><span class="tag">Free pickup in Sunrise, or delivery and shipping</span>
         ${p.grind ? `<label>Grind<select id="g-${p.id}">${grinds.map(g => `<option>${esc(g)}</option>`).join("")}</select></label>` : `<span class="tag">Ground for coffee makers</span>`}
         ${ORDERING_OPEN ? `<button class="btn gold" type="button" data-add="${p.id}">Add to cart</button>` : `<button class="btn gold" type="button" disabled>Coming soon</button>`}
       </article>`).join("");
@@ -57,12 +56,11 @@
       sub += priceOf(p) * c.qty;
       lines.push(`- ${c.qty} x ${p.name}${p.grind ? " (" + c.grind + ")" : ""}, ${money(priceOf(p) * c.qty)}`);
     });
-    if (isMember()) lines.push("- Castanon Club member: yes");
     const sel = $("ship");
     const ship = shipCost();
-    const shipName = sel.options[sel.selectedIndex].text.replace(/, \$[0-9.]+$/, "").replace(/^We deliver: /, "We deliver to ") + (ship === 0 ? " (free for members)" : "");
+    const shipName = sel.options[sel.selectedIndex].text.replace(/, \$[0-9.]+$/, "").replace(/^We deliver: /, "We deliver to ");
     lines.push("", `Subtotal: ${money(sub)}`, `Delivery: ${shipName}, ${money(ship)}`, `Total: ${money(sub + ship)}`, "",
-      "Name:", "Phone:", "Delivery address:", "Best day and time:", "", "I'll pay: by card / when you deliver", "", "Thank you!");
+      "Name:", "Phone:", "Delivery address (skip for pickup):", "Best day and time:", "", "I'll pay: by card / at pickup / when you deliver", "", "Thank you!");
     return lines.join("\n");
   };
 
@@ -85,7 +83,6 @@
     }
   });
   if ($("ship")) $("ship").addEventListener("change", render);
-  if ($("member")) $("member").addEventListener("change", render);
   if ($("checkout")) $("checkout").addEventListener("click", () => {
     if (!ORDERING_OPEN || !cart.length) return;
     const text = orderText();
@@ -115,7 +112,7 @@
     $("why-list").innerHTML = [
       ["Single-origin Peru","100% Arabica from the Andes of Peru, never a blend."],
       ["Small batches","Crafted a few pounds at a time for a smooth, refined cup."],
-            ["Delivered to your door","Across Broward and Miami-Dade, or shipped anywhere in the US."]
+            ["Pickup, delivery or shipping","Free pickup in Sunrise, delivery across Broward and Miami-Dade, or shipped anywhere in the US."]
     ].map(([h,p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
   }
   if ($("soon-list")) {

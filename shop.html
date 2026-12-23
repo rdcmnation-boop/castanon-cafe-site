@@ -181,7 +181,7 @@ footer .small{letter-spacing:0;color:#c3cede}
 
 <section class="band offer-band" style="padding-block:24px" id="offer" aria-label="Price">
   <div class="wrap row" style="align-items:center;justify-content:space-between">
-    <p>Single-origin Peru, 12 oz for $12.95. Castanon Club members pay $9.95 with free delivery.</p>
+    <p>Single-origin Peru, 12 oz for $9.95. Free pickup in Sunrise, or we deliver or ship it to you.</p>
     <a class="btn red" href="#shop-list" id="offer-shop">See the coffee</a>
   </div>
 </section>
@@ -191,9 +191,9 @@ footer .small{letter-spacing:0;color:#c3cede}
     <h2>Shop our Peruvian coffee</h2>
     <p class="intro">Single-origin Arabica from the Andes of Peru, crafted in small batches and ground for your coffee maker.</p>
     <ul class="trust" aria-label="Our promise">
-      <li><b>Castanon Club:</b> $5.95 a month for $9.95 bags and free delivery in Broward and Miami-Dade.</li>
+      <li><b>Free pickup in Sunrise:</b> we email you the pickup spot and time after you order.</li>
       <li><b>Single-origin Peru</b>, never a blend.</li>
-      <li><b>Delivered to your door</b> across Broward and Miami-Dade.</li>
+      <li><b>Delivered to your door</b> across Broward and Miami-Dade, or shipped anywhere in the US.</li>
       <li><b>A real person answers:</b> write to <a href="mailto:hello@castanoncafe.com">hello@castanoncafe.com</a> anytime.</li>
     </ul>
     <div class="shop" id="shop-list"></div>
@@ -201,14 +201,14 @@ footer .small{letter-spacing:0;color:#c3cede}
       <h3 id="cart-h">Your cart</h3>
       <p id="cart-empty" class="note">Your cart is empty.</p>
       <ul id="cart-list"></ul>
-      <label style="display:flex;gap:10px;align-items:center;margin-top:12px;font-size:15px"><input type="checkbox" id="member" style="width:22px;height:22px"> I'm a Castanon Club member: $9.95 bags and free delivery in Broward and Miami-Dade</label>
       <div class="total"><span>Subtotal</span><span id="cart-sub">$0.00</span></div>
-      <label for="ship" style="display:grid;gap:4px;margin-top:12px;font-size:14px;color:var(--soft)">Delivery
+      <label for="ship" style="display:grid;gap:4px;margin-top:12px;font-size:14px;color:var(--soft)">Pickup or delivery
         <select id="ship" style="font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px">
+          <option value="0">Free pickup in Sunrise</option>
           <option value="4.99">We deliver: Sunrise, Plantation, Tamarac, Lauderhill or Weston, $4.99</option>
           <option value="7.99">We deliver: anywhere else in Broward, $7.99</option>
           <option value="9.99">We deliver: anywhere in Miami-Dade, $9.99</option>
-          <option value="6.95">Shipped by USPS anywhere in the US, $6.95</option>
+          <option value="9.95">Shipped by USPS anywhere in the US, $9.95</option>
         </select></label>
       <div class="total" style="font-weight:400"><span>Delivery</span><span id="cart-ship">$0.00</span></div>
       <div class="total" style="font-size:18px"><span>Total</span><span id="cart-total">$0.00</span></div>
@@ -216,7 +216,7 @@ footer .small{letter-spacing:0;color:#c3cede}
       <div class="row" style="margin-top:14px"><button class="btn red" id="checkout" type="button" disabled>Send my order</button></div>
       <p class="note">This opens an email to <a href="mailto:hello@castanoncafe.com">hello@castanoncafe.com</a> with your order filled in. Add your name, phone and address, then send it. We reply to confirm your total and a delivery time.</p>
       <div class="row" id="pay-row" style="margin-top:14px"><a class="btn gold" href="https://buy.stripe.com/cNi5kCeTv6OoaflgHwfbq00" target="_blank" rel="noopener">Pay by card</a></div>
-      <p class="note">Pay by card once we confirm your order, by entering the total from your order email. Or pay when we deliver. USPS orders are paid by card before we ship.</p>
+      <p class="note">Pay by card once we confirm your order, by entering the total from your order email. Or pay at pickup or when we deliver. USPS orders are paid by card before we ship.</p>
       <div id="order-copy" hidden>
         <p class="note">If no email opened, copy your order below and send it to hello@castanoncafe.com.</p>
         <textarea id="order-text" readonly rows="9" style="width:100%;font:14px/1.5 inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>
@@ -233,6 +233,6 @@ footer .small{letter-spacing:0;color:#c3cede}
     <p class="small">© 2026 Castanon Café™ · RDCM NATION, INC. All rights reserved.</p>
   </div>
 </footer>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
