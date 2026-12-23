@@ -8,7 +8,8 @@
   ];
   const priceOf = p => p.price;
   const isMember = () => !!($("member") && $("member").checked);
-  const shipCost = () => isMember() ? 0 : (parseFloat($("ship").value) || 0);
+  const isUSPS = () => $("ship").value === "9.95";
+  const shipCost = () => (isMember() && !isUSPS()) ? 0 : (parseFloat($("ship").value) || 0);
   const grinds = ["Ground for coffee makers"];
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem("castanon-cart") || "[]"); } catch (e) { cart = []; }
@@ -22,7 +23,7 @@
         <span class="tag">${esc(p.from)}</span>
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.notes)}</p>
-        <span class="price">${money(p.price)}</span><span class="tag">Free pickup in Sunrise. Club members get free delivery and shipping</span>
+        <span class="price">${money(p.price)}</span><span class="tag">Free pickup in Sunrise. Club members get free local delivery</span>
         ${p.grind ? `<label>Grind<select id="g-${p.id}">${grinds.map(g => `<option>${esc(g)}</option>`).join("")}</select></label>` : `<span class="tag">Ground for coffee makers</span>`}
         ${ORDERING_OPEN ? `<button class="btn gold" type="button" data-add="${p.id}">Add to cart</button>` : `<button class="btn gold" type="button" disabled>Coming soon</button>`}
       </article>`).join("");
