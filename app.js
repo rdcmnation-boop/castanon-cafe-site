@@ -61,7 +61,7 @@
     if (isMember()) lines.push("- Castanon Club member: yes");
     const sel = $("ship");
     const ship = shipCost();
-    const shipName = sel.options[sel.selectedIndex].text.replace(/, \$[0-9.]+$/, "").replace(/^We deliver in /, "We deliver to an address in ") + (isMember() && parseFloat(sel.value) > 0 ? " (free for Club members)" : "");
+    const shipName = sel.options[sel.selectedIndex].text.replace(/, \$[0-9.]+$/, "").replace(/^Same-day delivery in /, "Same-day delivery to an address in ") + (isMember() && parseFloat(sel.value) > 0 ? " (free for Club members)" : "");
     lines.push("", `Subtotal: ${money(sub)}`, `Delivery: ${shipName}, ${money(ship)}`, `Total: ${money(sub + ship)}`, "",
       "Name:", "Phone:", "Delivery address (skip for pickup):", "Best day and time:", "", "I'll pay: by card / at pickup / when you deliver", "", "Thank you!");
     return lines.join("\n");
