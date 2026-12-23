@@ -173,6 +173,8 @@ nav .links a{font-size:15px;letter-spacing:0;text-transform:none;font-weight:500
 footer .small{letter-spacing:0;color:#c3cede}
 .intro{font-size:17px}
 .btn[disabled]{opacity:.6}
+.hero .tag::before{content:"";display:inline-block;width:21px;height:14px;margin-right:10px;vertical-align:-2px;border-radius:2px;background:linear-gradient(90deg,#d91023 0 33.3%,#fff 33.3% 66.6%,#d91023 66.6%);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.hero{border-bottom:3px solid #d91023}
 </style>
 </head>
 <body>
@@ -196,28 +198,28 @@ footer .small{letter-spacing:0;color:#c3cede}
         <a class="btn ghost" href="#club" id="hero-club">See Castanon Club</a>
       </div>
     </div>
-    <svg class="scene" viewBox="0 0 640 460" role="img" aria-label="A Castanon Café coffee cup on a Miami beach at sunset, with palm trees and an art deco building">
+    <svg class="scene" viewBox="0 0 640 460" role="img" aria-label="A Castanon Café coffee cup on a Miami beach at a red and white sunset in Peru flag colors, with palm trees and an art deco building">
       <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071a3a"/><stop offset=".5" stop-color="#7a2a6b"/><stop offset=".82" stop-color="#ff5fa2"/><stop offset="1" stop-color="#f6c98a"/></linearGradient>
-        <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2b0"/><stop offset="1" stop-color="#e0a96a"/></linearGradient>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071a3a"/><stop offset=".45" stop-color="#5a0d22"/><stop offset=".75" stop-color="#d91023"/><stop offset="1" stop-color="#f7d9cf"/></linearGradient>
+        <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6efe3"/></linearGradient>
         <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19c9c4"/><stop offset="1" stop-color="#0b3a5a"/></linearGradient>
-        <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffd9ec"/></linearGradient>
+        <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6efe3"/></linearGradient>
         <clipPath id="sunclip"><circle cx="420" cy="250" r="110"/></clipPath>
       </defs>
       <rect width="640" height="460" fill="url(#sky)"/>
       <g clip-path="url(#sunclip)">
         <rect x="300" y="140" width="240" height="120" fill="url(#sun)"/>
-        <g fill="#c94f8f"><rect x="300" y="205" width="240" height="6"/><rect x="300" y="222" width="240" height="8"/><rect x="300" y="240" width="240" height="10"/></g>
+        <g fill="#d91023"><rect x="300" y="205" width="240" height="6"/><rect x="300" y="222" width="240" height="8"/><rect x="300" y="240" width="240" height="10"/></g>
       </g>
       <g>
-        <rect x="40" y="150" width="190" height="130" fill="#ffd6ea"/>
+        <rect x="40" y="150" width="190" height="130" fill="#ffffff"/>
         <rect x="40" y="150" width="190" height="130" fill="#071a3a" opacity=".08"/>
-        <path d="M100 150 V110 H170 V150" fill="#ffc2e0"/>
-        <rect x="118" y="80" width="34" height="30" fill="#ffb3d6"/>
-        <rect x="128" y="60" width="14" height="22" fill="#ffb3d6"/>
+        <path d="M100 150 V110 H170 V150" fill="#f6efe3"/>
+        <rect x="118" y="80" width="34" height="30" fill="#f6efe3"/>
+        <rect x="128" y="60" width="14" height="22" fill="#d91023"/>
         <g fill="#19c9c4"><rect x="58" y="175" width="40" height="22" rx="4"/><rect x="115" y="175" width="40" height="22" rx="4"/><rect x="172" y="175" width="40" height="22" rx="4"/><rect x="58" y="215" width="40" height="22" rx="4"/><rect x="115" y="215" width="40" height="22" rx="4"/><rect x="172" y="215" width="40" height="22" rx="4"/></g>
-        <rect x="50" y="250" width="170" height="6" fill="#ff3d9a"/>
-        <text x="135" y="138" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="600" font-size="13" letter-spacing="3" fill="#c94f8f">CASTANON</text>
+        <rect x="50" y="250" width="170" height="6" fill="#d91023"/>
+        <text x="135" y="138" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="600" font-size="13" letter-spacing="3" fill="#d91023">CASTANON</text>
       </g>
       <rect y="285" width="640" height="80" fill="url(#sea)"/>
       <g stroke="#ffffff" stroke-width="3" opacity=".55"><path d="M320 300 H520"/><path d="M350 318 H500"/><path d="M380 336 H470"/></g>
@@ -238,10 +240,10 @@ footer .small{letter-spacing:0;color:#c3cede}
       <path class="steam" d="M268 262 C253 238 283 222 268 198" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>
       <path class="steam b" d="M313 262 C298 234 328 220 313 192" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>
       <path d="M195 278 H395 L378 404 Q374 430 348 430 H242 Q216 430 212 404 Z" fill="url(#cup)"/>
-      <path d="M395 298 Q452 300 445 346 Q438 384 385 377" fill="none" stroke="#ffd9ec" stroke-width="15"/>
+      <path d="M395 298 Q452 300 445 346 Q438 384 385 377" fill="none" stroke="#f6efe3" stroke-width="15"/>
       <ellipse cx="295" cy="278" rx="100" ry="15" fill="#4a2213" stroke="#c9a96a" stroke-width="3"/>
       <ellipse cx="295" cy="276" rx="76" ry="8" fill="#a8693f" opacity=".7"/>
-      <g fill="none" stroke-width="7"><path d="M222 330 H368" stroke="#ff3d9a"/><path d="M226 348 H364" stroke="#19c9c4"/></g>
+      <g fill="none" stroke-width="7"><path d="M222 330 H368" stroke="#d91023"/><path d="M226 348 H364" stroke="#19c9c4"/></g>
     </svg>
   </div>
 </header>
