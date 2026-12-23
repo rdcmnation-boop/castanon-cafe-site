@@ -113,7 +113,7 @@
   }
   if ($("why-list")) {
     $("why-list").innerHTML = [
-      ["Single-origin Peru","100% Arabica from the Andes, where the chains mostly sell blends."],
+      ["Single-origin Peru","100% Arabica from the Andes of Peru, never a blend."],
       ["Small batches","Crafted a few pounds at a time for a smooth, refined cup."],
             ["Delivered to your door","Across Broward and Miami-Dade, or shipped anywhere in the US."]
     ].map(([h,p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");

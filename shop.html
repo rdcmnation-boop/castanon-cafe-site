@@ -9,7 +9,7 @@
 <meta property="og:description" content="Smooth Peruvian coffee, delivered to your door. Shop whole bean and ground coffee.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='50 20 200 200'%3E%3Ccircle cx='150' cy='120' r='92' fill='none' stroke='%2319c9c4' stroke-width='14'/%3E%3Cpath d='M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z' fill='%238a4b25'/%3E%3Cpath d='M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z' fill='%23c98a55'/%3E%3Cpath d='M150 100 C136 125 164 150 150 186' fill='none' stroke='%23ff3d9a' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Righteous&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b22);--ink:light-dark(#1f0f2b,#f7ecff);--soft:light-dark(#62506e,#cbb8da);--line:light-dark(#efe2f5,#3a2550);--card:light-dark(#fff6fb,#22112f);--esp:#22102f;--gold:#19c9c4;--red:#ff3d9a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -86,7 +86,7 @@ footer .small{font-size:13px;color:#d9bfe2}
 .legal{font-size:13px;color:var(--soft);margin-top:18px;max-width:70ch}
 
 :root{--bg:light-dark(#ffffff,#06142e);--ink:light-dark(#06204a,#eaf6ff);--soft:light-dark(#3d5a80,#a9c8e8);--line:light-dark(#d6ecfa,#1b3a66);--card:light-dark(#f0f9ff,#0b2147);--esp:#06204a;--gold:#5cc3f2;--red:#ff3d9a}
-h1,h2,h3,.logo,.price{font-family:Orbitron,"Righteous",system-ui,sans-serif;letter-spacing:.02em}
+
 h1{font-weight:800}h2,h3{font-weight:600}
 nav{background:#06204a;color:#ffffff;border-bottom:4px solid var(--red)}
 .hero{background:linear-gradient(120deg,#2f8fe3 0%,#5cc3f2 60%,#a9e4ff 100%);color:#06204a}
@@ -99,6 +99,47 @@ footer{background:#06204a;color:#eaf6ff;border-top:4px solid var(--red)}
 footer .small{color:#a9c8e8}
 .preview{background:#06204a;color:#ffffff}
 .preview a{color:#a9e4ff}
+
+/* Luxury lettering layer */
+:root{--bg:light-dark(#fffdf9,#061430);--ink:light-dark(#0a1f44,#f3efe6);--soft:light-dark(#4f5f7a,#b9c4d8);--line:light-dark(#e9e1d2,#22365c);--card:light-dark(#ffffff,#0b1d40);--esp:#071a3a;--champ:#c9a96a;--champ-soft:#e6d3a8;--red:#ff3d9a;--sky:#5cc3f2}
+body{font:17px/1.7 Jost,"Helvetica Neue",system-ui,sans-serif;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.price{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em}
+h1{font-size:clamp(40px,5.6vw,68px);line-height:1.06}
+h1 em{font-style:italic;color:var(--champ-soft)}
+h2{font-size:clamp(32px,3.8vw,48px);line-height:1.12}
+h2::after{content:"";display:block;width:56px;height:1px;background:var(--champ);margin-top:18px}
+h3{font-size:24px;line-height:1.2}
+.intro{font-size:18px;line-height:1.75}
+.logo{font:500 15px Jost,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+nav{background:var(--esp);color:#fff;border-bottom:1px solid var(--champ);padding-block:14px}
+nav .links{gap:28px}
+nav .links a{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+nav .links a:hover{text-decoration:none;color:var(--champ-soft)}
+.btn{font:500 13px Jost,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;border-radius:3px;min-height:50px;padding:0 28px}
+.gold{background:var(--champ);color:#071a3a}
+.gold:hover{background:var(--champ-soft)}
+.red{background:var(--red);color:#fff}
+#nav-cart{min-height:42px;padding:0 18px}
+.tag{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.hero{background:radial-gradient(120% 90% at 75% 40%,#123a74 0%,#0a2552 45%,#071a3a 100%);color:#fff}
+.hero .tag{color:var(--champ)!important;font-weight:500!important;letter-spacing:.32em!important}
+.hero p.lead{color:#c9d6ea;font-size:19px;line-height:1.7}
+.hero .note{color:#c9d6ea}
+.card{border-radius:6px;border-color:var(--line);box-shadow:0 1px 0 rgba(10,31,68,.03),0 18px 40px -28px rgba(10,31,68,.35)}
+.price{font-weight:600;color:var(--ink);font-size:34px}
+.offer-band{background:light-dark(#f6efe3,#0b1d40)!important;color:var(--ink)!important;border-block:1px solid var(--champ)}
+.offer-band p{font:italic 500 clamp(19px,2.2vw,26px)/1.4 "Playfair Display",Georgia,serif!important;color:var(--ink)!important}
+.why{background:#071a3a;color:#f3efe6;border-top:1px solid var(--champ)}
+.why h2::after{background:var(--champ)}
+.why h3{color:#fff}
+.why p{color:#c9d6ea}
+.sub{background:light-dark(#faf6ef,#0b1d40)}
+footer{background:#071a3a;color:#f3efe6;border-top:1px solid var(--champ)}
+footer .small{color:#9fb0cc;letter-spacing:.04em}
+.preview{background:#05122a;color:#e6d3a8;font:500 12px Jost,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:9px 16px}
+.preview a{color:#fff}
+.trust b{color:var(--ink)}
+.note{font-size:14px}
 </style>
 </head>
 <body>
@@ -111,9 +152,9 @@ footer .small{color:#a9c8e8}
   </div>
 </nav>
 
-<section class="band" style="background:var(--gold);color:#06204a;padding-block:22px" id="offer" aria-label="Price">
+<section class="band offer-band" style="padding-block:24px" id="offer" aria-label="Price">
   <div class="wrap row" style="align-items:center;justify-content:space-between">
-    <p style="font:600 clamp(18px,2.2vw,26px) Orbitron,'Righteous',system-ui,sans-serif;color:#06204a">Single-origin Peru, 12 oz for $12.95. Castanon Club members pay $9.95 with free delivery.</p>
+    <p>Single-origin Peru, 12 oz for $12.95. Castanon Club members pay $9.95 with free delivery.</p>
     <a class="btn red" href="#shop-list" id="offer-shop">See the coffee</a>
   </div>
 </section>
