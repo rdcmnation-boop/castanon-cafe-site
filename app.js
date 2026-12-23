@@ -12,7 +12,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const money = n => "$" + n.toFixed(2);
   const products = [
-    {id:"north", name:"Peru, Medium Roast", from:"Single-origin Peru · 12 oz", notes:"Smooth body with chocolate and a hint of tropical fruit. Ground for your drip coffee maker.", price:9.95, grind:false}
+    {id:"north", name:"Peru, Medium Roast", from:"Single-origin Peru · 12 oz", notes:"Smooth body with chocolate and a hint of tropical fruit. Ground for your coffee maker.", price:9.95, grind:false}
   ];
   const priceOf = p => p.price;
   const isMember = () => !!($("member") && $("member").checked);
@@ -99,7 +99,7 @@
   if ($("menu")) {
     const menu = [
       {title:"Peruvian favorites", items:[["Peruvian black coffee","12 oz"],["Café con leche","12 oz"],["Latte","12 oz"],["Lucuma latte","Peru's caramel-like fruit"],["Cold brew","16 oz"],["Iced latte","16 oz"]]},
-      {title:"American classics", items:[["Drip coffee","12 oz or 16 oz"],["Iced coffee","16 oz"],["Flavored latte","Vanilla, caramel or hazelnut"],["Flavored iced latte","Vanilla, caramel or hazelnut"]]}
+      {title:"American classics", items:[["Brewed coffee","12 oz or 16 oz"],["Iced coffee","16 oz"],["Flavored latte","Vanilla, caramel or hazelnut"],["Flavored iced latte","Vanilla, caramel or hazelnut"]]}
     ];
     $("menu").innerHTML = menu.map(g => `
       <div><h3>${esc(g.title)}</h3><ul>${g.items.map(([n,d]) => `<li><span><b>${esc(n)}</b><small>${esc(d)}</small></span><span class="tag">Coming soon</span></li>`).join("")}</ul></div>`).join("");
