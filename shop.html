@@ -9,7 +9,7 @@
 <meta property="og:description" content="Smooth Peruvian coffee, delivered to your door. Shop ground coffee for your coffee maker.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='50 20 200 200'%3E%3Ccircle cx='150' cy='120' r='92' fill='none' stroke='%2319c9c4' stroke-width='14'/%3E%3Cpath d='M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z' fill='%238a4b25'/%3E%3Cpath d='M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z' fill='%23c98a55'/%3E%3Cpath d='M150 100 C136 125 164 150 150 186' fill='none' stroke='%23ff3d9a' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b22);--ink:light-dark(#1f0f2b,#f7ecff);--soft:light-dark(#62506e,#cbb8da);--line:light-dark(#efe2f5,#3a2550);--card:light-dark(#fff6fb,#22112f);--esp:#22102f;--gold:#19c9c4;--red:#ff3d9a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -140,6 +140,33 @@ footer .small{color:#9fb0cc;letter-spacing:.04em}
 .preview a{color:#fff}
 .trust b{color:var(--ink)}
 .note{font-size:14px}
+
+/* Readability pass: serif for headlines only, Montserrat everywhere else, cream text, gold only as accents */
+:root{--cream:#f6efe3}
+body{font:17px/1.65 Montserrat,"Helvetica Neue",Arial,sans-serif;letter-spacing:0}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:0}
+h1{line-height:1.08}
+h1 em{font-style:italic;font-weight:700;color:var(--cream)}
+h3,.price{font-family:Montserrat,Arial,sans-serif;font-weight:600;letter-spacing:0}
+h3{font-size:21px}
+.price{font-size:30px;font-weight:700}
+.logo{font:600 15px Montserrat,Arial,sans-serif;letter-spacing:.18em;color:var(--champ)}
+nav .links a{font-size:15px;letter-spacing:0;text-transform:none;font-weight:500}
+.btn{font:600 15px Montserrat,Arial,sans-serif;letter-spacing:.01em;text-transform:none;border-radius:4px}
+.gold{background:#071a3a;color:var(--cream);border:1px solid var(--champ)}
+.gold:hover{background:#0d2a5a}
+.hero .gold{background:var(--cream);color:#071a3a;border-color:var(--cream)}
+.hero .gold:hover{background:#fff}
+.ghost{border:1px solid var(--cream);color:var(--cream)}
+.tag{font-size:14px;letter-spacing:0;text-transform:none;font-weight:500}
+.hero .tag{color:var(--cream)!important;letter-spacing:.04em!important;font-weight:600!important;font-size:14px}
+.hero p.lead{color:#e6ecf5}
+.offer-band p{font:500 clamp(17px,2vw,22px)/1.45 Montserrat,Arial,sans-serif!important}
+.preview{font:500 13px Montserrat,Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--cream)}
+.why p,.hero .note{color:#e6ecf5}
+footer .small{letter-spacing:0;color:#c3cede}
+.intro{font-size:17px}
+.btn[disabled]{opacity:.6}
 </style>
 </head>
 <body>
