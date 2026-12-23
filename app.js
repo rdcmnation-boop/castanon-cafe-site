@@ -1,5 +1,13 @@
 {
   const ORDERING_OPEN = false;
+  // Stripe Payment Links from the RDCM NATION, INC. Stripe account. Paste each link here; no secret keys go on the site.
+  const STRIPE_LINKS = {
+    pickup: "",          // bag $9.95, free pickup in Sunrise
+    delivery: "",        // bag $9.95 + $7.95 same-day delivery (Broward, Miami-Dade, Palm Beach)
+    memberDelivery: "",  // bag $9.95, free delivery for Castanon Club members
+    usps: "",            // bag $9.95 + $7.95 USPS shipping
+    club: ""             // Castanon Club, $5.95 a month subscription
+  };
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const money = n => "$" + n.toFixed(2);
@@ -11,6 +19,13 @@
   const isUSPS = () => { const o = $("ship").selectedOptions[0]; return !!(o && o.dataset.ship); };
   const shipCost = () => (isMember() && !isUSPS()) ? 0 : (parseFloat($("ship").value) || 0);
   const grinds = ["Ground for coffee makers"];
+  const checkoutLink = () => {
+    const o = $("ship") && $("ship").selectedOptions[0];
+    if (!o) return "";
+    let key = o.dataset.link;
+    if (key === "delivery" && isMember()) key = "memberDelivery";
+    return STRIPE_LINKS[key] || "";
+  };
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem("castanon-cart") || "[]"); } catch (e) { cart = []; }
   if (!Array.isArray(cart)) cart = [];
@@ -45,26 +60,8 @@
     $("cart-ship").textContent = money(ship);
     $("cart-total").textContent = money(sub + ship);
     $("cart-empty").hidden = count > 0;
-    if ($("checkout")) { $("checkout").disabled = !ORDERING_OPEN || count === 0; if (!ORDERING_OPEN) $("checkout").textContent = "Ordering opens soon"; }
-    if ($("pay-row")) $("pay-row").hidden = !ORDERING_OPEN;
-  };
-
-  const orderText = () => {
-    const lines = ["Hi Castanon Café, I'd like to order:", ""];
-    let sub = 0;
-    cart.forEach(c => {
-      const p = products.find(x => x.id === c.id);
-      if (!p) return;
-      sub += priceOf(p) * c.qty;
-      lines.push(`- ${c.qty} x ${p.name}${p.grind ? " (" + c.grind + ")" : ""}, ${money(priceOf(p) * c.qty)}`);
-    });
-    if (isMember()) lines.push("- Castanon Club member: yes");
-    const sel = $("ship");
-    const ship = shipCost();
-    const shipName = sel.options[sel.selectedIndex].text.replace(/, \$[0-9.]+$/, "").replace(/^Same-day delivery in /, "Same-day delivery to an address in ") + (isMember() && parseFloat(sel.value) > 0 ? " (free for Club members)" : "");
-    lines.push("", `Subtotal: ${money(sub)}`, `Delivery: ${shipName}, ${money(ship)}`, `Total: ${money(sub + ship)}`, "",
-      "Name:", "Phone:", "Delivery address (skip for pickup):", "Best day and time:", "", "I'll pay: by card / at pickup / when you deliver", "", "Thank you!");
-    return lines.join("\n");
+    if ($("checkout")) { $("checkout").disabled = !ORDERING_OPEN || count === 0 || !checkoutLink(); if (!ORDERING_OPEN) $("checkout").textContent = "Ordering opens soon"; }
+    if ($("checkout-note")) $("checkout-note").hidden = !ORDERING_OPEN;
   };
 
   document.addEventListener("click", e => {
@@ -88,19 +85,14 @@
   if ($("ship")) $("ship").addEventListener("change", render);
   if ($("member")) $("member").addEventListener("change", render);
   if ($("checkout")) $("checkout").addEventListener("click", () => {
-    if (!ORDERING_OPEN || !cart.length) return;
-    const text = orderText();
-    $("order-text").value = text;
-    $("order-copy").hidden = false;
-    window.location.href = "mailto:hello@castanoncafe.com?subject=" + encodeURIComponent("Castanon Café order") + "&body=" + encodeURIComponent(text);
+    const link = checkoutLink();
+    if (!ORDERING_OPEN || !cart.length || !link) return;
+    window.open(link, "_blank", "noopener");
   });
-  if ($("copy-order")) $("copy-order").addEventListener("click", e => {
-    const t = $("order-text");
-    t.select();
-    const done = () => { e.target.textContent = "Copied"; setTimeout(() => { e.target.textContent = "Copy my order"; }, 1500); };
-    if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(done, () => { document.execCommand("copy"); done(); });
-    else { document.execCommand("copy"); done(); }
-  });
+  if ($("club-join") && ORDERING_OPEN && STRIPE_LINKS.club) {
+    const b = $("club-join"); b.disabled = false; b.textContent = "Join Castanon Club";
+    b.addEventListener("click", () => window.open(STRIPE_LINKS.club, "_blank", "noopener"));
+  }
   if ($("news-form")) $("news-form").addEventListener("submit", e => e.preventDefault());
   render();
 
