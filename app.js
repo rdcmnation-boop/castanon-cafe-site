@@ -8,7 +8,7 @@
   ];
   const priceOf = p => p.price;
   const isMember = () => !!($("member") && $("member").checked);
-  const isUSPS = () => $("ship").value === "9.95";
+  const isUSPS = () => { const o = $("ship").selectedOptions[0]; return !!(o && o.dataset.ship === "usps"); };
   const shipCost = () => (isMember() && !isUSPS()) ? 0 : (parseFloat($("ship").value) || 0);
   const grinds = ["Ground for coffee makers"];
   let cart = [];
@@ -23,7 +23,7 @@
         <span class="tag">${esc(p.from)}</span>
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.notes)}</p>
-        <span class="price">${money(p.price)}</span><span class="tag">Free pickup in Sunrise. Club members get free local delivery</span>
+        <span class="price">${money(p.price)}</span><span class="tag">Free pickup in Sunrise. Delivery or shipping $7.95 anywhere in the USA</span>
         ${p.grind ? `<label>Grind<select id="g-${p.id}">${grinds.map(g => `<option>${esc(g)}</option>`).join("")}</select></label>` : `<span class="tag">Ground for coffee makers</span>`}
         ${ORDERING_OPEN ? `<button class="btn gold" type="button" data-add="${p.id}">Add to cart</button>` : `<button class="btn gold" type="button" disabled>Coming soon</button>`}
       </article>`).join("");
@@ -61,7 +61,7 @@
     if (isMember()) lines.push("- Castanon Club member: yes");
     const sel = $("ship");
     const ship = shipCost();
-    const shipName = sel.options[sel.selectedIndex].text.replace(/, \$[0-9.]+$/, "").replace(/^We deliver: /, "We deliver to ") + (isMember() && parseFloat(sel.value) > 0 ? " (free for Club members)" : "");
+    const shipName = sel.options[sel.selectedIndex].text.replace(/, \$[0-9.]+$/, "").replace(/^We deliver in /, "We deliver to an address in ") + (isMember() && parseFloat(sel.value) > 0 ? " (free for Club members)" : "");
     lines.push("", `Subtotal: ${money(sub)}`, `Delivery: ${shipName}, ${money(ship)}`, `Total: ${money(sub + ship)}`, "",
       "Name:", "Phone:", "Delivery address (skip for pickup):", "Best day and time:", "", "I'll pay: by card / at pickup / when you deliver", "", "Thank you!");
     return lines.join("\n");
