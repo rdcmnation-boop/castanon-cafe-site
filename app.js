@@ -4,16 +4,16 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const money = n => "$" + n.toFixed(2);
   const products = [
-    {id:"north", name:"Peru, Medium Roast", from:"Single-origin Peru · 12 oz", notes:"Smooth body with chocolate and a hint of tropical fruit. Made for your coffee maker, pour-over or espresso.", price:12.95, member:9.95, grind:true}
+    {id:"north", name:"Peru, Medium Roast", from:"Single-origin Peru · 12 oz", notes:"Smooth body with chocolate and a hint of tropical fruit. Ground for your drip coffee maker.", price:12.95, member:9.95, grind:false}
   ];
   const isMember = () => !!($("member") && $("member").checked);
   const priceOf = p => (isMember() && p.member) ? p.member : p.price;
   const shipCost = () => { const v = parseFloat($("ship").value); return (isMember() && v !== 6.95) ? 0 : v; };
-  const grinds = ["Whole bean","Ground for coffee makers","Ground for espresso"];
+  const grinds = ["Ground for coffee makers"];
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem("castanon-cart") || "[]"); } catch (e) { cart = []; }
   if (!Array.isArray(cart)) cart = [];
-  cart = cart.filter(c => c && products.some(p => p.id === c.id));
+  cart = cart.filter(c => c && products.some(p => p.id === c.id)).map(c => ({...c, grind:"Ground for coffee makers"}));
   const save = () => { try { localStorage.setItem("castanon-cart", JSON.stringify(cart)); } catch (e) {} };
 
   if ($("shop-list")) {
