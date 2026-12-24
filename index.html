@@ -1,383 +1,731 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Castanon Café | Single-origin Peruvian coffee</title>
-<meta name="description" content="Castanon Café: single-origin Arabica from the Andes of Peru, crafted in small batches for a smooth, refined cup. Ground for coffee makers, delivered across Broward, Miami-Dade and Palm Beach.">
-<meta property="og:title" content="Castanon Café">
-<meta property="og:description" content="Smooth Peruvian coffee, delivered to your door. Shop ground coffee for your coffee maker.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='50 20 200 200'%3E%3Ccircle cx='150' cy='120' r='92' fill='none' stroke='%2319c9c4' stroke-width='14'/%3E%3Cpath d='M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z' fill='%238a4b25'/%3E%3Cpath d='M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z' fill='%23c98a55'/%3E%3Cpath d='M150 100 C136 125 164 150 150 186' fill='none' stroke='%23ff3d9a' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b22);--ink:light-dark(#1f0f2b,#f7ecff);--soft:light-dark(#62506e,#cbb8da);--line:light-dark(#efe2f5,#3a2550);--card:light-dark(#fff6fb,#22112f);--esp:#22102f;--gold:#19c9c4;--red:#ff3d9a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Righteous",system-ui,sans-serif;line-height:1.08;margin:0}
-h1{font-size:clamp(36px,5.4vw,58px);font-weight:400}
-h2,h3{font-weight:400}
-h2{font-size:clamp(30px,3.6vw,44px)}
-h3{font-size:22px}
-p{margin:0}
-a{color:inherit}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:var(--esp);color:#fff3fb;border-bottom:3px solid var(--red);padding:12px max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:700 22px "Righteous",system-ui,sans-serif;text-decoration:none;margin-right:auto}
-nav .links{display:flex;gap:18px;flex-wrap:wrap}
-nav .links a{text-decoration:none;font-weight:500;opacity:.9}
-nav .links a:hover{opacity:1;text-decoration:underline}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 16px "Work Sans",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
-.btn:focus-visible,a:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
-.gold{background:var(--gold);color:#12081a}
-.ghost{border-color:currentColor;background:transparent;color:inherit}
-.red{background:var(--red);color:#fff}
-.hero{background:linear-gradient(180deg,#22102f 0%,#3b1450 100%);color:#fff3fb}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p.lead{font-size:18px;max-width:34ch;margin:18px 0 26px;color:#f0d9ee}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-.note{font-size:13px;color:var(--soft);margin-top:14px}
-.hero .note{color:#d9bfe2}
-.scene{width:100%;height:auto;display:block;border-radius:22px;max-width:560px;justify-self:center}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
-.price{font:700 30px "Righteous",system-ui,sans-serif;color:var(--red)}
-.tag{display:inline-block;font-size:14px;color:var(--soft);margin-bottom:6px}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:34px;margin-top:28px}
-.menu ul{list-style:none;margin:14px 0 0;padding:0}
-.menu li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
-.menu li span:first-child{flex:1}
-.menu li small{display:block;color:var(--soft);font-size:14px}
-.menu li b{font-weight:600}
-.intro{max-width:62ch;color:var(--soft);margin-top:10px}
-.why{background:linear-gradient(90deg,#ff3d9a,#ff8a3d);color:#fff}
-.why .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px;margin-top:26px}
-.why h3{margin-bottom:6px}
-.sub{background:light-dark(#e6fbfa,#0f2a31)}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:26px}
-.plans .card{display:flex;flex-direction:column;gap:10px}
-.plans .btn{margin-top:auto;align-self:flex-start}
-footer{background:var(--esp);color:#f0d9ee;border-top:3px solid var(--gold)}
-footer .wrap{display:grid;gap:12px}
-footer .small{font-size:13px;color:#d9bfe2}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
-@media(prefers-reduced-motion:no-preference){.steam{animation:rise 4s ease-in-out infinite}.steam.b{animation-delay:1.3s}}
-@keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:.85}100%{transform:translateY(-18px);opacity:0}}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Castanon Café | Single-origin Peru</title>
+  <meta name="description" content="Single-origin Peruvian Arabica. Smooth body, chocolate + tropical fruit. Free pickup in Sunrise. Same-day delivery across South Florida." />
+  <meta property="og:title" content="Castanon Café" />
+  <meta property="og:description" content="Smooth Peruvian coffee, delivered to your door." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='50 20 200 200'%3E%3Ccircle cx='150' cy='120' r='92' fill='none' stroke='%2319c9c4' stroke-width='14'/%3E%3Cpath d='M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z' fill='%238a4b25'/%3E%3Cpath d='M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z' fill='%23c98a55'/%3E%3Cpath d='M150 100 C136 125 164 150 150 186' fill='none' stroke='%23ff3d9a' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070f;
+      --bg2: #0a0f1c;
+      --card: #0e1424;
+      --cyan: #00f0ff;
+      --magenta: #ff2d95;
+      --gold: #f0c14b;
+      --text: #e8f0ff;
+      --muted: #8b9bb8;
+      --border: rgba(0, 240, 255, 0.18);
+    }
 
-.preview{background:#ffd23f;color:#12081a;text-align:center;font:600 14px "Work Sans",sans-serif;padding:8px 16px}
-.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px;margin-top:26px}
-.shop .card{display:flex;flex-direction:column;gap:10px}
-.shop label{font-size:14px;color:var(--soft);display:grid;gap:4px}
-.shop select{font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
-.shop .btn{margin-top:auto;align-self:flex-start}
-.cart{margin-top:30px}
-.cart ul{list-style:none;padding:0;margin:12px 0}
-.cart li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.cart li span{flex:1}
-.qty{display:inline-flex;align-items:center;gap:6px}
-.qty button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 18px "Work Sans",sans-serif;cursor:pointer}
-.total{display:flex;justify-content:space-between;font-weight:600;margin-top:6px}
-.btn[disabled]{opacity:.55;cursor:not-allowed}
-.trust{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.trust li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}.trust b{color:var(--red)}
-.legal{font-size:13px;color:var(--soft);margin-top:18px;max-width:70ch}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
 
-:root{--bg:light-dark(#ffffff,#06142e);--ink:light-dark(#06204a,#eaf6ff);--soft:light-dark(#3d5a80,#a9c8e8);--line:light-dark(#d6ecfa,#1b3a66);--card:light-dark(#f0f9ff,#0b2147);--esp:#06204a;--gold:#5cc3f2;--red:#ff3d9a}
+    /* WebGL energy field, fixed behind everything */
+    #field {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+    /* Plain fallback when WebGL is missing */
+    body.no-gl #field { display: none; }
+    body.no-gl {
+      background:
+        radial-gradient(ellipse 60% 40% at 80% 25%, rgba(0, 240, 255, 0.10), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 15% 75%, rgba(255, 45, 149, 0.08), transparent 70%),
+        var(--bg);
+      background-attachment: fixed;
+    }
 
-h1{font-weight:800}h2,h3{font-weight:600}
-nav{background:#06204a;color:#ffffff;border-bottom:4px solid var(--red)}
-.hero{background:linear-gradient(120deg,#2f8fe3 0%,#5cc3f2 60%,#a9e4ff 100%);color:#06204a}
-.hero p.lead,.hero .note{color:#0b2e5e}
-.hero .tag{color:#06204a!important}
-.gold{background:#5cc3f2;color:#06204a}
-.why{background:#ff3d9a;color:#ffffff}
-.sub{background:light-dark(#eaf7ff,#0b2147)}
-footer{background:#06204a;color:#eaf6ff;border-top:4px solid var(--red)}
-footer .small{color:#a9c8e8}
-.preview{background:#06204a;color:#ffffff}
-.preview a{color:#a9e4ff}
+    /* subtle scan + grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(0, 240, 255, 0.015) 2px,
+          rgba(0, 240, 255, 0.015) 4px
+        );
+      pointer-events: none;
+      z-index: 1;
+    }
 
-/* Luxury lettering layer */
-:root{--bg:light-dark(#fffdf9,#061430);--ink:light-dark(#0a1f44,#f3efe6);--soft:light-dark(#4f5f7a,#b9c4d8);--line:light-dark(#e9e1d2,#22365c);--card:light-dark(#ffffff,#0b1d40);--esp:#071a3a;--champ:#c9a96a;--champ-soft:#e6d3a8;--red:#ff3d9a;--sky:#5cc3f2}
-body{font:17px/1.7 Jost,"Helvetica Neue",system-ui,sans-serif;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.price{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em}
-h1{font-size:clamp(40px,5.6vw,68px);line-height:1.06}
-h1 em{font-style:italic;color:var(--champ-soft)}
-h2{font-size:clamp(32px,3.8vw,48px);line-height:1.12}
-h2::after{content:"";display:block;width:56px;height:1px;background:var(--champ);margin-top:18px}
-h3{font-size:24px;line-height:1.2}
-.intro{font-size:18px;line-height:1.75}
-.logo{font:500 15px Jost,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase}
-nav{background:var(--esp);color:#fff;border-bottom:1px solid var(--champ);padding-block:14px}
-nav .links{gap:28px}
-nav .links a{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
-nav .links a:hover{text-decoration:none;color:var(--champ-soft)}
-.btn{font:500 13px Jost,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;border-radius:3px;min-height:50px;padding:0 28px}
-.gold{background:var(--champ);color:#071a3a}
-.gold:hover{background:var(--champ-soft)}
-.red{background:var(--red);color:#fff}
-#nav-cart{min-height:42px;padding:0 18px}
-.tag{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
-.hero{background:radial-gradient(120% 90% at 75% 40%,#123a74 0%,#0a2552 45%,#071a3a 100%);color:#fff}
-.hero .tag{color:var(--champ)!important;font-weight:500!important;letter-spacing:.32em!important}
-.hero p.lead{color:#c9d6ea;font-size:19px;line-height:1.7}
-.hero .note{color:#c9d6ea}
-.card{border-radius:6px;border-color:var(--line);box-shadow:0 1px 0 rgba(10,31,68,.03),0 18px 40px -28px rgba(10,31,68,.35)}
-.price{font-weight:600;color:var(--ink);font-size:34px}
-.offer-band{background:light-dark(#f6efe3,#0b1d40)!important;color:var(--ink)!important;border-block:1px solid var(--champ)}
-.offer-band p{font:italic 500 clamp(19px,2.2vw,26px)/1.4 "Playfair Display",Georgia,serif!important;color:var(--ink)!important}
-.why{background:#071a3a;color:#f3efe6;border-top:1px solid var(--champ)}
-.why h2::after{background:var(--champ)}
-.why h3{color:#fff}
-.why p{color:#c9d6ea}
-.sub{background:light-dark(#faf6ef,#0b1d40)}
-footer{background:#071a3a;color:#f3efe6;border-top:1px solid var(--champ)}
-footer .small{color:#9fb0cc;letter-spacing:.04em}
-.preview{background:#05122a;color:#e6d3a8;font:500 12px Jost,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:9px 16px}
-.preview a{color:#fff}
-.trust b{color:var(--ink)}
-.note{font-size:14px}
-.hero .tag{color:var(--champ)!important}
-.ghost{border:1px solid var(--champ);color:#fff;background:transparent}
-.ghost:hover{background:rgba(201,169,106,.12)}
-.hero .scene{border-radius:6px;border:1px solid rgba(201,169,106,.55);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.scene.bag{max-width:420px;border-radius:6px;background:light-dark(#f6efe3,#0b1d40)}
-@media(max-width:760px){.hero .scene{margin-top:8px}}
+    .wrap { position: relative; z-index: 2; }
 
-/* Readability pass: serif for headlines only, Montserrat everywhere else, cream text, gold only as accents */
-:root{--cream:#f6efe3}
-body{font:17px/1.65 Montserrat,"Helvetica Neue",Arial,sans-serif;letter-spacing:0}
-h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:0}
-h1{line-height:1.08}
-h1 em{font-style:italic;font-weight:700;color:var(--cream)}
-h3,.price{font-family:Montserrat,Arial,sans-serif;font-weight:600;letter-spacing:0}
-h3{font-size:21px}
-.price{font-size:30px;font-weight:700}
-.logo{font:600 15px Montserrat,Arial,sans-serif;letter-spacing:.18em;color:var(--champ)}
-nav .links a{font-size:15px;letter-spacing:0;text-transform:none;font-weight:500}
-.btn{font:600 15px Montserrat,Arial,sans-serif;letter-spacing:.01em;text-transform:none;border-radius:4px}
-.gold{background:#071a3a;color:var(--cream);border:1px solid var(--champ)}
-.gold:hover{background:#0d2a5a}
-.hero .gold{background:var(--cream);color:#071a3a;border-color:var(--cream)}
-.hero .gold:hover{background:#fff}
-.ghost{border:1px solid var(--cream);color:var(--cream)}
-.tag{font-size:14px;letter-spacing:0;text-transform:none;font-weight:500}
-.hero .tag{color:var(--cream)!important;letter-spacing:.04em!important;font-weight:600!important;font-size:14px}
-.hero p.lead{color:#e6ecf5}
-.offer-band p{font:500 clamp(17px,2vw,22px)/1.45 Montserrat,Arial,sans-serif!important}
-.preview{font:500 13px Montserrat,Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--cream)}
-.why p,.hero .note{color:#e6ecf5}
-footer .small{letter-spacing:0;color:#c3cede}
-.intro{font-size:17px}
-.btn[disabled]{opacity:.6}
-.flags{display:inline-flex;gap:6px;margin-right:10px;vertical-align:-2px}.flags svg{width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
-.hero{border-bottom:3px solid #d91023}
-[hidden]{display:none!important}
-</style>
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 7, 15, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+    }
+    .nav-links { display: flex; gap: 1.75rem; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+    .cart-btn {
+      background: linear-gradient(90deg, var(--magenta), #ff5eb0);
+      color: #fff !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      box-shadow: 0 0 20px rgba(255, 45, 149, 0.35);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 4rem 2rem 5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 20%;
+      right: -10%;
+      width: 55%;
+      height: 60%;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+    }
+    .badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 5.5vw, 4.1rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+      text-shadow: 0 2px 24px rgba(5, 7, 15, 0.8);
+    }
+    h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--cyan), #00c4d4);
+      color: #05070f;
+      padding: 0.95rem 1.9rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.6);
+    }
+    .btn-ghost {
+      background: rgba(5, 7, 15, 0.5);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.95rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .meta {
+      display: flex;
+      gap: 1.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .meta strong { color: var(--gold); }
+
+    /* Holographic product card */
+    .holo {
+      position: relative;
+      background: rgba(14, 20, 36, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow:
+        0 0 0 1px rgba(0, 240, 255, 0.08),
+        0 25px 50px -12px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .holo::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.08), transparent 50%, rgba(255, 45, 149, 0.06));
+      pointer-events: none;
+    }
+    .price-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+    .flavor {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--cyan);
+    }
+
+    /* sections */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--cyan);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 20px rgba(5, 7, 15, 0.8);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .card {
+      background: rgba(14, 20, 36, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .card:hover {
+      border-color: rgba(0, 240, 255, 0.4);
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.1);
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .story p { color: var(--muted); margin-bottom: 1rem; }
+    .story > div:first-child p { color: #a7b6d0; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: rgba(5, 7, 15, 0.7);
+    }
+
+
+    /* LANDING STAGE: bag, gold wordmark, beans, circuit lines */
+    .landing { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; text-align: center; position: relative; }
+    .stage { position: relative; height: clamp(380px, 62vw, 560px); margin: 0 auto 2.5rem; }
+    .stage .circuits { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .stage .glow { position: absolute; left: 50%; top: 52%; width: 70%; height: 70%; transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, rgba(0,240,255,0.16), rgba(255,45,149,0.06) 45%, transparent 70%); pointer-events: none; }
+    .bag { position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%); height: 84%; aspect-ratio: 430 / 572; }
+    .bag img { width: 100%; height: 100%; object-fit: cover; display: block;
+      -webkit-mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 68%, transparent 100%);
+              mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 68%, transparent 100%); }
+    .wordmark { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); width: 140%; pointer-events: none; }
+    .wordmark .wm { font-family: 'Cinzel', Georgia, serif; font-weight: 700; line-height: 0.95; letter-spacing: 0.04em;
+      font-size: clamp(2.1rem, 6.4vw, 3.9rem);
+      background: linear-gradient(180deg, #fff1c2 0%, #f0c14b 38%, #b8862b 62%, #f4d27a 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.85)) drop-shadow(0 0 18px rgba(240,193,75,0.25)); }
+    .wordmark .sub2 { margin-top: 0.7rem; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(0.6rem, 1.4vw, 0.8rem);
+      letter-spacing: 0.32em; color: var(--cyan); text-shadow: 0 0 10px rgba(0,240,255,0.6); }
+    .wordmark .rule { display: block; width: 46%; height: 1px; margin: 0.55rem auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .stage .beans { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34%; }
+    .landing h1 { margin-top: 0.5rem; }
+    .landing .sub { margin-left: auto; margin-right: auto; }
+    .landing .cta-row, .landing .meta { justify-content: center; flex-wrap: wrap; }
+    .roast { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+    @media (max-width: 900px) { .roast { grid-template-columns: 1fr; } }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 3rem; }
+      .sub { margin-left: auto; margin-right: auto; }
+      .cta-row { justify-content: center; }
+      .meta { justify-content: center; flex-wrap: wrap; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .story { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    .soon { position: relative; z-index: 3; text-align: center; padding: 0.55rem 1rem; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; letter-spacing: 0.06em; color: var(--text); background: rgba(255, 45, 149, 0.16); border-bottom: 1px solid rgba(255, 45, 149, 0.35); }
+    .soon a { color: var(--cyan); }
+    .club-btn { margin-top: 1rem; background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 0.55rem 1rem;
+      border-radius: 8px; font: 600 0.85rem 'Inter', sans-serif; }
+    .club-btn:not([disabled]) { color: #05070f; background: linear-gradient(90deg, var(--cyan), #00c4d4); cursor: pointer; }
+    footer a { color: var(--cyan); text-decoration: none; }
+    footer p + p { margin-top: 0.5rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .badge::before { animation: none; }
+      .btn-primary, .btn-primary:hover { transition: none; transform: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="preview" role="note">Our Peru Medium Roast is coming soon. <a href="shop.html">See the coffee</a> and check back for ordering.</div>
-<nav aria-label="Main">
+  <canvas id="field" aria-hidden="true"></canvas>
   <div class="wrap">
-    <a class="logo" href="#top"><svg width="34" height="34" viewBox="50 20 200 200" aria-hidden="true"><circle cx="150" cy="120" r="92" fill="none" stroke="#19c9c4" stroke-width="14"/><path d="M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z" fill="#8a4b25"/><path d="M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z" fill="#c98a55"/><path d="M150 100 C136 125 164 150 150 186" fill="none" stroke="#ff3d9a" stroke-width="10" stroke-linecap="round"/></svg>Castanon Café</a>
-    <div class="links"><a href="shop.html">Shop</a><a href="#story">Our story</a><a href="#news">Get updates</a></div>
-    <a class="btn red" href="shop.html#cart" id="nav-cart">Cart (<span id="cart-count">0</span>)</a>
-  </div>
-</nav>
-
-<header class="hero band" id="top">
-  <div class="wrap">
-    <div>
-      <span class="tag"><span class="flags" aria-hidden="true"><svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#fff"/><rect width="1" height="2" fill="#d91023"/><rect x="2" width="1" height="2" fill="#d91023"/></svg><svg viewBox="0 0 38 20" preserveAspectRatio="none"><rect width="38" height="20" fill="#fff"/><rect y="0.000" width="38" height="1.538" fill="#b31942"/><rect y="3.077" width="38" height="1.538" fill="#b31942"/><rect y="6.154" width="38" height="1.538" fill="#b31942"/><rect y="9.231" width="38" height="1.538" fill="#b31942"/><rect y="12.308" width="38" height="1.538" fill="#b31942"/><rect y="15.385" width="38" height="1.538" fill="#b31942"/><rect y="18.462" width="38" height="1.538" fill="#b31942"/><rect width="15.2" height="10.77" fill="#0a3161"/><circle cx="2.6" cy="2.2" r=".55" fill="#fff"/><circle cx="6.3" cy="2.2" r=".55" fill="#fff"/><circle cx="10" cy="2.2" r=".55" fill="#fff"/><circle cx="2.6" cy="5.4" r=".55" fill="#fff"/><circle cx="6.3" cy="5.4" r=".55" fill="#fff"/><circle cx="10" cy="5.4" r=".55" fill="#fff"/><circle cx="2.6" cy="8.6" r=".55" fill="#fff"/><circle cx="6.3" cy="8.6" r=".55" fill="#fff"/><circle cx="10" cy="8.6" r=".55" fill="#fff"/></svg></span>From Sunrise, Florida</span>
-      <h1>Peruvian coffee with <em>Miami nights</em></h1>
-      <p class="lead">Single-origin Arabica from the Andes of Peru, ground for your coffee maker and delivered to your door.</p>
-      <div class="row">
-        <a class="btn gold" href="shop.html" id="hero-shop">Shop the coffee</a>
-        <a class="btn ghost" href="#getting-it" id="hero-getting">Pickup and delivery</a>
+    <div class="soon" role="note">Our Peru Medium Roast is coming soon. <a href="shop.html">See the coffee</a> and check back for ordering.</div>
+    <nav>
+      <a href="/" class="logo">
+        <div class="logo-mark"></div>
+        CASTANON CAFÉ
+      </a>
+      <div class="nav-links">
+        <a href="shop.html">Shop</a>
+        <a href="#story">Our story</a>
+        <a href="#club">Club</a>
+        <a href="shop.html" class="cart-btn">Cart (<span id="cart-count">0</span>)</a>
       </div>
-    </div>
-    <svg class="scene" viewBox="0 0 640 460" role="img" aria-label="A Castanon Café coffee cup on a Miami beach at a red and white sunset in Peru flag colors, with palm trees and an art deco building">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071a3a"/><stop offset=".45" stop-color="#5a0d22"/><stop offset=".75" stop-color="#d91023"/><stop offset="1" stop-color="#f7d9cf"/></linearGradient>
-        <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6efe3"/></linearGradient>
-        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19c9c4"/><stop offset="1" stop-color="#0b3a5a"/></linearGradient>
-        <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6efe3"/></linearGradient>
-        <clipPath id="sunclip"><circle cx="420" cy="250" r="110"/></clipPath>
-      </defs>
-      <rect width="640" height="460" fill="url(#sky)"/>
-      <g clip-path="url(#sunclip)">
-        <rect x="300" y="140" width="240" height="120" fill="url(#sun)"/>
-        <g fill="#d91023"><rect x="300" y="205" width="240" height="6"/><rect x="300" y="222" width="240" height="8"/><rect x="300" y="240" width="240" height="10"/></g>
-      </g>
-      <g>
-        <rect x="40" y="150" width="190" height="130" fill="#ffffff"/>
-        <rect x="40" y="150" width="190" height="130" fill="#071a3a" opacity=".08"/>
-        <path d="M100 150 V110 H170 V150" fill="#f6efe3"/>
-        <rect x="118" y="80" width="34" height="30" fill="#f6efe3"/>
-        <rect x="128" y="60" width="14" height="22" fill="#d91023"/>
-        <g fill="#19c9c4"><rect x="58" y="175" width="40" height="22" rx="4"/><rect x="115" y="175" width="40" height="22" rx="4"/><rect x="172" y="175" width="40" height="22" rx="4"/><rect x="58" y="215" width="40" height="22" rx="4"/><rect x="115" y="215" width="40" height="22" rx="4"/><rect x="172" y="215" width="40" height="22" rx="4"/></g>
-        <rect x="50" y="250" width="170" height="6" fill="#d91023"/>
-        <text x="135" y="138" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="600" font-size="13" letter-spacing="3" fill="#d91023">CASTANON</text>
-      </g>
-      <rect y="285" width="640" height="80" fill="url(#sea)"/>
-      <g stroke="#ffffff" stroke-width="3" opacity=".55"><path d="M320 300 H520"/><path d="M350 318 H500"/><path d="M380 336 H470"/></g>
-      <rect y="360" width="640" height="100" fill="#ecd7b4"/>
-      <g fill="#071a3a">
-        <path d="M575 470 C580 380 585 300 600 230 L607 232 C594 300 590 380 590 470Z"/>
-        <path d="M602 232 C570 210 540 215 520 232 C548 222 575 225 602 236Z"/>
-        <path d="M602 232 C590 200 565 190 545 195 C570 203 588 215 600 236Z"/>
-        <path d="M604 232 C625 205 645 205 660 215 C640 215 622 224 606 238Z"/>
-        <path d="M604 232 C632 225 655 240 665 258 C645 245 624 240 604 238Z"/>
-        <path d="M604 232 C600 210 610 190 625 180 C616 198 612 215 608 236Z"/>
-        <path d="M500 470 C506 410 512 360 524 312 L530 314 C520 360 516 410 514 470Z"/>
-        <path d="M526 313 C500 296 478 300 462 312 C484 305 506 307 526 318Z"/>
-        <path d="M526 313 C540 292 560 290 574 298 C556 300 540 307 528 318Z"/>
-        <path d="M526 313 C516 292 500 284 486 286 C504 292 516 302 524 317Z"/>
-      </g>
-      <ellipse cx="300" cy="438" rx="140" ry="14" fill="#071a3a" opacity=".3"/>
-      <path class="steam" d="M268 262 C253 238 283 222 268 198" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>
-      <path class="steam b" d="M313 262 C298 234 328 220 313 192" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>
-      <path d="M195 278 H395 L378 404 Q374 430 348 430 H242 Q216 430 212 404 Z" fill="url(#cup)"/>
-      <path d="M395 298 Q452 300 445 346 Q438 384 385 377" fill="none" stroke="#f6efe3" stroke-width="15"/>
-      <ellipse cx="295" cy="278" rx="100" ry="15" fill="#4a2213" stroke="#c9a96a" stroke-width="3"/>
-      <ellipse cx="295" cy="276" rx="76" ry="8" fill="#a8693f" opacity=".7"/>
-      <g fill="none" stroke-width="7"><path d="M222 330 H368" stroke="#d91023"/><path d="M226 348 H364" stroke="#19c9c4"/></g>
-    </svg>
-  </div>
-</header>
+    </nav>
 
-<section class="band offer-band" style="padding-block:24px" id="offer" aria-label="Price">
-  <div class="wrap row" style="align-items:center;justify-content:space-between">
-    <p>Single-origin Peru, 12 oz for $9.95. Free pickup in Sunrise, same-day delivery in Broward, Miami-Dade and Palm Beach, or shipping anywhere in the USA for $7.95.</p>
-    <a class="btn red" href="shop.html" id="offer-shop">Shop now</a>
-  </div>
-</section>
+    <header class="landing">
+      <div class="stage" role="img" aria-label="Castanon Café Peruvian Arabica bag on coffee beans">
+        <svg class="circuits" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M650 207 H744 L764 244 H838" stroke="#ff2d95" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="838" cy="244" r="2.5" fill="#ff2d95" fill-opacity=".8"/>
+<path d="M838 244 V265" stroke="#ff2d95" stroke-opacity=".3" stroke-width="1"/>
+<path d="M327 130 H259 L239 162 H191" stroke="#00f0ff" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="191" cy="162" r="2.5" fill="#00f0ff" fill-opacity=".8"/>
+<path d="M656 292 H732 L752 240 H809" stroke="#00f0ff" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="809" cy="240" r="2.5" fill="#00f0ff" fill-opacity=".8"/>
+<path d="M330 241 H278 L258 223 H227" stroke="#ff2d95" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="227" cy="223" r="2.5" fill="#ff2d95" fill-opacity=".8"/>
+<path d="M227 223 V286" stroke="#ff2d95" stroke-opacity=".3" stroke-width="1"/>
+<path d="M659 254 H802 L822 278 H945" stroke="#00f0ff" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="945" cy="278" r="2.5" fill="#00f0ff" fill-opacity=".8"/>
+<path d="M342 313 H199 L179 310 H55" stroke="#00f0ff" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="55" cy="310" r="2.5" fill="#00f0ff" fill-opacity=".8"/>
+<path d="M55 310 V343" stroke="#00f0ff" stroke-opacity=".3" stroke-width="1"/>
+<path d="M667 270 H803 L823 301 H940" stroke="#ff2d95" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="940" cy="301" r="2.5" fill="#ff2d95" fill-opacity=".8"/>
+<path d="M940 301 V338" stroke="#ff2d95" stroke-opacity=".3" stroke-width="1"/>
+<path d="M337 218 H193 L173 166 H50" stroke="#00f0ff" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="50" cy="166" r="2.5" fill="#00f0ff" fill-opacity=".8"/>
+<path d="M667 104 H804 L824 61 H941" stroke="#00f0ff" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="941" cy="61" r="2.5" fill="#00f0ff" fill-opacity=".8"/>
+<path d="M941 61 V123" stroke="#00f0ff" stroke-opacity=".3" stroke-width="1"/>
+<path d="M337 137 H282 L262 142 H227" stroke="#ff2d95" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="227" cy="142" r="2.5" fill="#ff2d95" fill-opacity=".8"/>
+<path d="M656 101 H739 L759 153 H822" stroke="#00f0ff" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="822" cy="153" r="2.5" fill="#00f0ff" fill-opacity=".8"/>
+<path d="M822 153 V204" stroke="#00f0ff" stroke-opacity=".3" stroke-width="1"/>
+<path d="M358 254 H264 L244 284 H170" stroke="#00f0ff" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="170" cy="284" r="2.5" fill="#00f0ff" fill-opacity=".8"/>
+<path d="M652 81 H769 L789 24 H886" stroke="#ff2d95" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="886" cy="24" r="2.5" fill="#ff2d95" fill-opacity=".8"/>
+<path d="M348 131 H222 L202 150 H95" stroke="#00f0ff" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="95" cy="150" r="2.5" fill="#00f0ff" fill-opacity=".8"/>
+<path d="M676 162 H766 L786 201 H857" stroke="#00f0ff" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="857" cy="201" r="2.5" fill="#00f0ff" fill-opacity=".8"/>
+<path d="M338 227 H190 L170 253 H42" stroke="#ff2d95" stroke-opacity=".45" stroke-width="1" fill="none"/><circle cx="42" cy="253" r="2.5" fill="#ff2d95" fill-opacity=".8"/>
+        </svg>
+        <div class="glow"></div>
+        <div class="bag">
+          <img src="bag.jpg" width="430" height="572" alt="" />
+          <div class="wordmark" aria-hidden="true">
+            <div class="wm">CASTANON<br>CAFÉ</div>
+            <div class="sub2">PERUVIAN ARABICA</div>
+            <span class="rule"></span>
+          </div>
+        </div>
+        <svg class="beans" viewBox="0 0 1000 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="bean" cx="40%" cy="35%" r="70%">
+              <stop offset="0" stop-color="#6b3d24"/><stop offset=".55" stop-color="#3a1d10"/><stop offset="1" stop-color="#160a05"/>
+            </radialGradient>
+          </defs>
+<g transform="translate(70 40) rotate(-42)"><ellipse rx="9.4" ry="6.6" fill="url(#bean)"/><path d="M-8.0 0 Q0 3.0 8.0 0" stroke="#120806" stroke-width="0.9" fill="none"/><ellipse rx="4.7" ry="1.7" cx="-1.9" cy="-3.0" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(662 44) rotate(-5)"><ellipse rx="9.6" ry="6.8" fill="url(#bean)"/><path d="M-8.2 0 Q0 3.1 8.2 0" stroke="#120806" stroke-width="0.9" fill="none"/><ellipse rx="4.8" ry="1.7" cx="-1.9" cy="-3.1" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(48 45) rotate(-26)"><ellipse rx="9.7" ry="6.9" fill="url(#bean)"/><path d="M-8.3 0 Q0 3.1 8.3 0" stroke="#120806" stroke-width="0.9" fill="none"/><ellipse rx="4.9" ry="1.7" cx="-1.9" cy="-3.1" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(957 48) rotate(43)"><ellipse rx="9.9" ry="7.0" fill="url(#bean)"/><path d="M-8.5 0 Q0 3.2 8.5 0" stroke="#120806" stroke-width="0.9" fill="none"/><ellipse rx="5.0" ry="1.8" cx="-2.0" cy="-3.2" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(629 51) rotate(-52)"><ellipse rx="10.1" ry="7.2" fill="url(#bean)"/><path d="M-8.6 0 Q0 3.2 8.6 0" stroke="#120806" stroke-width="1.0" fill="none"/><ellipse rx="5.1" ry="1.8" cx="-2.0" cy="-3.2" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(181 60) rotate(-53)"><ellipse rx="10.8" ry="7.7" fill="url(#bean)"/><path d="M-9.2 0 Q0 3.4 9.2 0" stroke="#120806" stroke-width="1.0" fill="none"/><ellipse rx="5.4" ry="1.9" cx="-2.2" cy="-3.4" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(961 60) rotate(-10)"><ellipse rx="10.9" ry="7.7" fill="url(#bean)"/><path d="M-9.2 0 Q0 3.4 9.2 0" stroke="#120806" stroke-width="1.0" fill="none"/><ellipse rx="5.4" ry="1.9" cx="-2.2" cy="-3.4" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(758 62) rotate(-30)"><ellipse rx="11.0" ry="7.8" fill="url(#bean)"/><path d="M-9.3 0 Q0 3.5 9.3 0" stroke="#120806" stroke-width="1.0" fill="none"/><ellipse rx="5.5" ry="1.9" cx="-2.2" cy="-3.5" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(298 65) rotate(-46)"><ellipse rx="11.2" ry="7.9" fill="url(#bean)"/><path d="M-9.5 0 Q0 3.6 9.5 0" stroke="#120806" stroke-width="1.1" fill="none"/><ellipse rx="5.6" ry="2.0" cx="-2.2" cy="-3.6" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(331 66) rotate(18)"><ellipse rx="11.3" ry="8.0" fill="url(#bean)"/><path d="M-9.6 0 Q0 3.6 9.6 0" stroke="#120806" stroke-width="1.1" fill="none"/><ellipse rx="5.6" ry="2.0" cx="-2.3" cy="-3.6" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(747 66) rotate(-1)"><ellipse rx="11.3" ry="8.0" fill="url(#bean)"/><path d="M-9.6 0 Q0 3.6 9.6 0" stroke="#120806" stroke-width="1.1" fill="none"/><ellipse rx="5.6" ry="2.0" cx="-2.3" cy="-3.6" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(816 67) rotate(-57)"><ellipse rx="11.4" ry="8.1" fill="url(#bean)"/><path d="M-9.7 0 Q0 3.6 9.7 0" stroke="#120806" stroke-width="1.1" fill="none"/><ellipse rx="5.7" ry="2.0" cx="-2.3" cy="-3.6" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(220 68) rotate(-19)"><ellipse rx="11.4" ry="8.1" fill="url(#bean)"/><path d="M-9.7 0 Q0 3.6 9.7 0" stroke="#120806" stroke-width="1.1" fill="none"/><ellipse rx="5.7" ry="2.0" cx="-2.3" cy="-3.6" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(238 73) rotate(-35)"><ellipse rx="11.9" ry="8.4" fill="url(#bean)"/><path d="M-10.1 0 Q0 3.8 10.1 0" stroke="#120806" stroke-width="1.1" fill="none"/><ellipse rx="5.9" ry="2.1" cx="-2.4" cy="-3.8" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(77 75) rotate(22)"><ellipse rx="12.0" ry="8.5" fill="url(#bean)"/><path d="M-10.2 0 Q0 3.8 10.2 0" stroke="#120806" stroke-width="1.1" fill="none"/><ellipse rx="6.0" ry="2.1" cx="-2.4" cy="-3.8" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(139 78) rotate(15)"><ellipse rx="12.2" ry="8.6" fill="url(#bean)"/><path d="M-10.4 0 Q0 3.9 10.4 0" stroke="#120806" stroke-width="1.1" fill="none"/><ellipse rx="6.1" ry="2.2" cx="-2.4" cy="-3.9" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(189 79) rotate(-32)"><ellipse rx="12.3" ry="8.7" fill="url(#bean)"/><path d="M-10.5 0 Q0 3.9 10.5 0" stroke="#120806" stroke-width="1.2" fill="none"/><ellipse rx="6.2" ry="2.2" cx="-2.5" cy="-3.9" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(688 84) rotate(-16)"><ellipse rx="12.7" ry="9.0" fill="url(#bean)"/><path d="M-10.8 0 Q0 4.0 10.8 0" stroke="#120806" stroke-width="1.2" fill="none"/><ellipse rx="6.3" ry="2.2" cx="-2.5" cy="-4.0" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(809 88) rotate(-14)"><ellipse rx="13.0" ry="9.2" fill="url(#bean)"/><path d="M-11.0 0 Q0 4.1 11.0 0" stroke="#120806" stroke-width="1.2" fill="none"/><ellipse rx="6.5" ry="2.3" cx="-2.6" cy="-4.1" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(768 96) rotate(-33)"><ellipse rx="13.6" ry="9.6" fill="url(#bean)"/><path d="M-11.5 0 Q0 4.3 11.5 0" stroke="#120806" stroke-width="1.3" fill="none"/><ellipse rx="6.8" ry="2.4" cx="-2.7" cy="-4.3" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(118 98) rotate(-28)"><ellipse rx="13.7" ry="9.7" fill="url(#bean)"/><path d="M-11.7 0 Q0 4.4 11.7 0" stroke="#120806" stroke-width="1.3" fill="none"/><ellipse rx="6.9" ry="2.4" cx="-2.7" cy="-4.4" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(262 99) rotate(-16)"><ellipse rx="13.8" ry="9.7" fill="url(#bean)"/><path d="M-11.7 0 Q0 4.4 11.7 0" stroke="#120806" stroke-width="1.3" fill="none"/><ellipse rx="6.9" ry="2.4" cx="-2.8" cy="-4.4" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(117 102) rotate(-57)"><ellipse rx="14.0" ry="9.9" fill="url(#bean)"/><path d="M-11.9 0 Q0 4.4 11.9 0" stroke="#120806" stroke-width="1.3" fill="none"/><ellipse rx="7.0" ry="2.5" cx="-2.8" cy="-4.4" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(937 102) rotate(-34)"><ellipse rx="14.0" ry="9.9" fill="url(#bean)"/><path d="M-11.9 0 Q0 4.4 11.9 0" stroke="#120806" stroke-width="1.3" fill="none"/><ellipse rx="7.0" ry="2.5" cx="-2.8" cy="-4.4" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(24 111) rotate(-16)"><ellipse rx="14.7" ry="10.4" fill="url(#bean)"/><path d="M-12.5 0 Q0 4.7 12.5 0" stroke="#120806" stroke-width="1.4" fill="none"/><ellipse rx="7.3" ry="2.6" cx="-2.9" cy="-4.7" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(107 112) rotate(39)"><ellipse rx="14.8" ry="10.4" fill="url(#bean)"/><path d="M-12.5 0 Q0 4.7 12.5 0" stroke="#120806" stroke-width="1.4" fill="none"/><ellipse rx="7.4" ry="2.6" cx="-3.0" cy="-4.7" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(467 122) rotate(-50)"><ellipse rx="15.5" ry="11.0" fill="url(#bean)"/><path d="M-13.2 0 Q0 4.9 13.2 0" stroke="#120806" stroke-width="1.5" fill="none"/><ellipse rx="7.8" ry="2.7" cx="-3.1" cy="-4.9" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(76 126) rotate(-56)"><ellipse rx="15.8" ry="11.2" fill="url(#bean)"/><path d="M-13.4 0 Q0 5.0 13.4 0" stroke="#120806" stroke-width="1.5" fill="none"/><ellipse rx="7.9" ry="2.8" cx="-3.2" cy="-5.0" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(238 128) rotate(-17)"><ellipse rx="15.9" ry="11.3" fill="url(#bean)"/><path d="M-13.6 0 Q0 5.1 13.6 0" stroke="#120806" stroke-width="1.5" fill="none"/><ellipse rx="8.0" ry="2.8" cx="-3.2" cy="-5.1" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(933 130) rotate(-42)"><ellipse rx="16.1" ry="11.4" fill="url(#bean)"/><path d="M-13.7 0 Q0 5.1 13.7 0" stroke="#120806" stroke-width="1.5" fill="none"/><ellipse rx="8.0" ry="2.8" cx="-3.2" cy="-5.1" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(90 131) rotate(-16)"><ellipse rx="16.2" ry="11.4" fill="url(#bean)"/><path d="M-13.8 0 Q0 5.1 13.8 0" stroke="#120806" stroke-width="1.5" fill="none"/><ellipse rx="8.1" ry="2.9" cx="-3.2" cy="-5.1" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(451 133) rotate(46)"><ellipse rx="16.4" ry="11.5" fill="url(#bean)"/><path d="M-13.9 0 Q0 5.2 13.9 0" stroke="#120806" stroke-width="1.5" fill="none"/><ellipse rx="8.2" ry="2.9" cx="-3.3" cy="-5.2" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(254 138) rotate(3)"><ellipse rx="16.7" ry="11.8" fill="url(#bean)"/><path d="M-14.2 0 Q0 5.3 14.2 0" stroke="#120806" stroke-width="1.6" fill="none"/><ellipse rx="8.3" ry="2.9" cx="-3.3" cy="-5.3" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(930 138) rotate(-12)"><ellipse rx="16.7" ry="11.8" fill="url(#bean)"/><path d="M-14.2 0 Q0 5.3 14.2 0" stroke="#120806" stroke-width="1.6" fill="none"/><ellipse rx="8.4" ry="2.9" cx="-3.3" cy="-5.3" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(486 140) rotate(-28)"><ellipse rx="16.9" ry="11.9" fill="url(#bean)"/><path d="M-14.3 0 Q0 5.4 14.3 0" stroke="#120806" stroke-width="1.6" fill="none"/><ellipse rx="8.4" ry="3.0" cx="-3.4" cy="-5.4" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(687 141) rotate(10)"><ellipse rx="16.9" ry="11.9" fill="url(#bean)"/><path d="M-14.4 0 Q0 5.4 14.4 0" stroke="#120806" stroke-width="1.6" fill="none"/><ellipse rx="8.5" ry="3.0" cx="-3.4" cy="-5.4" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(859 144) rotate(-42)"><ellipse rx="17.2" ry="12.1" fill="url(#bean)"/><path d="M-14.6 0 Q0 5.5 14.6 0" stroke="#120806" stroke-width="1.6" fill="none"/><ellipse rx="8.6" ry="3.0" cx="-3.4" cy="-5.5" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(515 145) rotate(21)"><ellipse rx="17.2" ry="12.2" fill="url(#bean)"/><path d="M-14.6 0 Q0 5.5 14.6 0" stroke="#120806" stroke-width="1.6" fill="none"/><ellipse rx="8.6" ry="3.0" cx="-3.4" cy="-5.5" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(578 149) rotate(-15)"><ellipse rx="17.5" ry="12.4" fill="url(#bean)"/><path d="M-14.9 0 Q0 5.6 14.9 0" stroke="#120806" stroke-width="1.6" fill="none"/><ellipse rx="8.7" ry="3.1" cx="-3.5" cy="-5.6" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(693 150) rotate(59)"><ellipse rx="17.6" ry="12.4" fill="url(#bean)"/><path d="M-15.0 0 Q0 5.6 15.0 0" stroke="#120806" stroke-width="1.7" fill="none"/><ellipse rx="8.8" ry="3.1" cx="-3.5" cy="-5.6" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(480 151) rotate(36)"><ellipse rx="17.7" ry="12.5" fill="url(#bean)"/><path d="M-15.0 0 Q0 5.6 15.0 0" stroke="#120806" stroke-width="1.7" fill="none"/><ellipse rx="8.8" ry="3.1" cx="-3.5" cy="-5.6" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(101 152) rotate(49)"><ellipse rx="17.8" ry="12.5" fill="url(#bean)"/><path d="M-15.1 0 Q0 5.6 15.1 0" stroke="#120806" stroke-width="1.7" fill="none"/><ellipse rx="8.9" ry="3.1" cx="-3.6" cy="-5.6" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(475 153) rotate(-53)"><ellipse rx="17.8" ry="12.6" fill="url(#bean)"/><path d="M-15.1 0 Q0 5.7 15.1 0" stroke="#120806" stroke-width="1.7" fill="none"/><ellipse rx="8.9" ry="3.1" cx="-3.6" cy="-5.7" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(58 154) rotate(32)"><ellipse rx="17.9" ry="12.6" fill="url(#bean)"/><path d="M-15.2 0 Q0 5.7 15.2 0" stroke="#120806" stroke-width="1.7" fill="none"/><ellipse rx="8.9" ry="3.2" cx="-3.6" cy="-5.7" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(269 158) rotate(55)"><ellipse rx="18.2" ry="12.8" fill="url(#bean)"/><path d="M-15.5 0 Q0 5.8 15.5 0" stroke="#120806" stroke-width="1.7" fill="none"/><ellipse rx="9.1" ry="3.2" cx="-3.6" cy="-5.8" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(860 164) rotate(-25)"><ellipse rx="18.7" ry="13.2" fill="url(#bean)"/><path d="M-15.9 0 Q0 5.9 15.9 0" stroke="#120806" stroke-width="1.8" fill="none"/><ellipse rx="9.3" ry="3.3" cx="-3.7" cy="-5.9" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(180 171) rotate(4)"><ellipse rx="19.2" ry="13.5" fill="url(#bean)"/><path d="M-16.3 0 Q0 6.1 16.3 0" stroke="#120806" stroke-width="1.8" fill="none"/><ellipse rx="9.6" ry="3.4" cx="-3.8" cy="-6.1" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(308 175) rotate(24)"><ellipse rx="19.5" ry="13.7" fill="url(#bean)"/><path d="M-16.6 0 Q0 6.2 16.6 0" stroke="#120806" stroke-width="1.8" fill="none"/><ellipse rx="9.7" ry="3.4" cx="-3.9" cy="-6.2" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(860 176) rotate(-13)"><ellipse rx="19.5" ry="13.8" fill="url(#bean)"/><path d="M-16.6 0 Q0 6.2 16.6 0" stroke="#120806" stroke-width="1.8" fill="none"/><ellipse rx="9.8" ry="3.4" cx="-3.9" cy="-6.2" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(316 179) rotate(-38)"><ellipse rx="19.8" ry="13.9" fill="url(#bean)"/><path d="M-16.8 0 Q0 6.3 16.8 0" stroke="#120806" stroke-width="1.9" fill="none"/><ellipse rx="9.9" ry="3.5" cx="-4.0" cy="-6.3" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(794 179) rotate(29)"><ellipse rx="19.8" ry="14.0" fill="url(#bean)"/><path d="M-16.8 0 Q0 6.3 16.8 0" stroke="#120806" stroke-width="1.9" fill="none"/><ellipse rx="9.9" ry="3.5" cx="-4.0" cy="-6.3" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(458 183) rotate(53)"><ellipse rx="20.1" ry="14.2" fill="url(#bean)"/><path d="M-17.1 0 Q0 6.4 17.1 0" stroke="#120806" stroke-width="1.9" fill="none"/><ellipse rx="10.0" ry="3.5" cx="-4.0" cy="-6.4" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(138 184) rotate(59)"><ellipse rx="20.2" ry="14.2" fill="url(#bean)"/><path d="M-17.1 0 Q0 6.4 17.1 0" stroke="#120806" stroke-width="1.9" fill="none"/><ellipse rx="10.1" ry="3.6" cx="-4.0" cy="-6.4" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(807 187) rotate(-27)"><ellipse rx="20.4" ry="14.4" fill="url(#bean)"/><path d="M-17.3 0 Q0 6.5 17.3 0" stroke="#120806" stroke-width="1.9" fill="none"/><ellipse rx="10.2" ry="3.6" cx="-4.1" cy="-6.5" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(395 188) rotate(-50)"><ellipse rx="20.5" ry="14.4" fill="url(#bean)"/><path d="M-17.4 0 Q0 6.5 17.4 0" stroke="#120806" stroke-width="1.9" fill="none"/><ellipse rx="10.2" ry="3.6" cx="-4.1" cy="-6.5" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(570 189) rotate(-22)"><ellipse rx="20.5" ry="14.5" fill="url(#bean)"/><path d="M-17.4 0 Q0 6.5 17.4 0" stroke="#120806" stroke-width="1.9" fill="none"/><ellipse rx="10.3" ry="3.6" cx="-4.1" cy="-6.5" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(72 193) rotate(34)"><ellipse rx="20.8" ry="14.7" fill="url(#bean)"/><path d="M-17.7 0 Q0 6.6 17.7 0" stroke="#120806" stroke-width="2.0" fill="none"/><ellipse rx="10.4" ry="3.7" cx="-4.2" cy="-6.6" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(619 193) rotate(41)"><ellipse rx="20.8" ry="14.7" fill="url(#bean)"/><path d="M-17.7 0 Q0 6.6 17.7 0" stroke="#120806" stroke-width="2.0" fill="none"/><ellipse rx="10.4" ry="3.7" cx="-4.2" cy="-6.6" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(449 199) rotate(59)"><ellipse rx="21.3" ry="15.0" fill="url(#bean)"/><path d="M-18.1 0 Q0 6.8 18.1 0" stroke="#120806" stroke-width="2.0" fill="none"/><ellipse rx="10.6" ry="3.8" cx="-4.3" cy="-6.8" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(564 202) rotate(23)"><ellipse rx="21.5" ry="15.2" fill="url(#bean)"/><path d="M-18.3 0 Q0 6.8 18.3 0" stroke="#120806" stroke-width="2.0" fill="none"/><ellipse rx="10.8" ry="3.8" cx="-4.3" cy="-6.8" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(869 203) rotate(-42)"><ellipse rx="21.6" ry="15.2" fill="url(#bean)"/><path d="M-18.3 0 Q0 6.8 18.3 0" stroke="#120806" stroke-width="2.0" fill="none"/><ellipse rx="10.8" ry="3.8" cx="-4.3" cy="-6.8" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(527 206) rotate(44)"><ellipse rx="21.8" ry="15.4" fill="url(#bean)"/><path d="M-18.6 0 Q0 6.9 18.6 0" stroke="#120806" stroke-width="2.1" fill="none"/><ellipse rx="10.9" ry="3.9" cx="-4.4" cy="-6.9" fill="rgba(255,220,180,0.10)"/></g>
+<g transform="translate(799 207) rotate(42)"><ellipse rx="21.9" ry="15.5" fill="url(#bean)"/><path d="M-18.6 0 Q0 7.0 18.6 0" stroke="#120806" stroke-width="2.1" fill="none"/><ellipse rx="11.0" ry="3.9" cx="-4.4" cy="-7.0" fill="rgba(255,220,180,0.10)"/></g>
+        </svg>
+      </div>
 
-<section class="band" id="coffees">
-  <div class="wrap">
-    <h2>Meet our coffee</h2>
-    <p class="intro">One single-origin Peruvian coffee, crafted in small batches.</p>
-    <div class="grid2" style="margin-top:26px;align-items:center">
-      <article class="card"><span class="tag">Single-origin Peru · 12 oz</span><h3>Peru, Medium Roast</h3><p style="margin:10px 0 14px">Smooth body with chocolate and a hint of tropical fruit. 100% Arabica, ground for coffee makers.</p><a class="btn gold" href="shop.html">Shop for $9.95</a><p class="note">Free pickup in Sunrise. Castanon Club members get free delivery in Broward, Miami-Dade and Palm Beach. <a href="#getting-it">See the options</a></p></article>
-    <svg class="scene bag" viewBox="0 0 640 460" role="img" aria-label="The Castanon Café 12 oz coffee bag: pink bag with a sky blue front, a pink Peru Medium Roast circle and a coffee valve">
-      <defs>
-        <linearGradient id="face2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8fe3"/><stop offset=".6" stop-color="#5cc3f2"/><stop offset="1" stop-color="#a9e4ff"/></linearGradient>
-        <linearGradient id="pinkbag2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b81a6a"/><stop offset=".12" stop-color="#ff3d9a"/><stop offset=".5" stop-color="#ff6fb5"/><stop offset=".88" stop-color="#ff3d9a"/><stop offset="1" stop-color="#b81a6a"/></linearGradient>
-        <clipPath id="faceclip2"><rect x="246" y="76" width="148" height="338"/></clipPath>
-      </defs>
-      <ellipse cx="320" cy="430" rx="150" ry="14" fill="#06204a" opacity=".18"/>
-      <rect x="230" y="40" width="180" height="384" rx="8" fill="url(#pinkbag2)"/>
-      <rect x="230" y="40" width="180" height="26" rx="8" fill="#e8318b"/>
-      <rect x="240" y="70" width="160" height="3" rx="1.5" fill="#06204a" opacity=".25"/>
-      <g clip-path="url(#faceclip2)">
-        <rect x="246" y="76" width="148" height="338" fill="url(#face2)"/>
-        <polygon points="200,330 460,170 460,230 200,390" fill="#ffffff" opacity=".28"/>
-      </g>
-      <circle cx="320" cy="98" r="11" fill="#e8318b"/><circle cx="320" cy="98" r="5" fill="#a3155c"/>
-      <g transform="translate(296 108.8) scale(.16)"><circle cx="150" cy="120" r="92" fill="none" stroke="#19c9c4" stroke-width="14"/><path d="M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z" fill="#8a4b25"/><path d="M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z" fill="#c98a55"/><path d="M150 100 C136 125 164 150 150 186" fill="none" stroke="#ff3d9a" stroke-width="10" stroke-linecap="round"/></g>
-      <text x="320" y="168" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="600" font-size="11.5" fill="#06204a" letter-spacing="2.2">CASTANON CAFÉ</text>
-      <circle cx="320" cy="256" r="66" fill="#ffffff"/><circle cx="320" cy="256" r="64" fill="#19c9c4"/><circle cx="320" cy="256" r="60" fill="#ff3d9a"/>
-      <text x="320" y="226" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="600" font-size="7" fill="#ffffff" letter-spacing="1.5">SINGLE ORIGIN</text>
-      <text x="320" y="258" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="30" fill="#ffffff" letter-spacing="1">PERU</text>
-      <text x="320" y="275" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="600" font-size="8" fill="#ffffff" letter-spacing="1.6">MEDIUM ROAST</text>
-      <g fill="none" stroke="#ffffff" stroke-width="1.2"><circle cx="310" cy="287" r="3"/><circle cx="330" cy="287" r="3"/></g><circle cx="320" cy="287" r="3.6" fill="#ffffff"/>
-      <text x="320" y="382" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="600" font-size="9.5" fill="#06204a" letter-spacing="1">100% ARABICA COFFEE</text>
-      <text x="320" y="396" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="8.5" fill="#06204a" letter-spacing=".6">NET WT 12 OZ (340 g)</text>
-      <g transform="translate(140 420) rotate(-20)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g><g transform="translate(168 428) rotate(15)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g><g transform="translate(195 418) rotate(40)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g><g transform="translate(158 404) rotate(70)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g><g transform="translate(120 430) rotate(5)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g><g transform="translate(470 424) rotate(-35)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g><g transform="translate(498 416) rotate(20)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g><g transform="translate(484 432) rotate(60)"><ellipse rx="13" ry="9" fill="#5a2f17"/><path d="M-10 0 Q0 -3 10 0" stroke="#2e170a" stroke-width="2" fill="none"/></g>
-    </svg>
-    </div>
-  </div>
-</section>
+      <div class="badge">STATUS // LAUNCH PROTOCOL ACTIVE</div>
+      <h1>Peruvian coffee<br>with <span>Miami nights</span></h1>
+      <p class="sub">
+        Single-origin Arabica from the high Andes.
+        Smooth body · chocolate · tropical fruit.
+        Ground for your maker. Delivered to your door.
+      </p>
+      <div class="cta-row">
+        <a href="shop.html" class="btn-primary">Shop the roast — $9.95</a>
+        <a href="#getting-it" class="btn-ghost">Pickup &amp; delivery</a>
+      </div>
+      <div class="meta">
+        <span><strong>FREE</strong> pickup · Sunrise</span>
+        <span>Same-day · Broward / Miami-Dade / PBC</span>
+      </div>
+    </header>
 
-<section class="band sub" id="getting-it" aria-labelledby="getting-h">
-  <div class="wrap" style="max-width:820px">
-    <h2 id="getting-h">Pickup, delivery or shipping</h2>
-    <p class="intro" style="color:inherit">Every 12 oz bag is $9.95. Every order is paid online by card at checkout, secured by Stripe.</p>
-    <ul class="trust">
-      <li><b>Free pickup in Sunrise.</b> We email you the pickup spot and time after you order.</li>
-      <li><b>Delivery or shipping:</b> $7.95 flat, anywhere in the USA. Order by 2 PM for same-day delivery in Broward, Miami-Dade and Palm Beach. Later orders go out the next day.</li>
-      <li><b>Castanon Club members:</b> free delivery in Broward, Miami-Dade and Palm Beach.</li>
-    </ul>
-  </div>
-</section>
+    <section id="roast">
+      <div class="roast">
+        <div style="text-align:left">
+          <div class="section-label">// THE ROAST</div>
+          <h2>Peru, Medium Roast</h2>
+          <p style="color:var(--muted)">Smooth body with chocolate and a hint of tropical fruit.</p>
+        </div>
+        <div class="holo">
+          <div style="font-family:'Orbitron';font-size:0.85rem;color:var(--cyan);letter-spacing:0.1em;margin-bottom:0.5rem;">PERU · MEDIUM ROAST</div>
+          <div class="price-tag">$9.95</div>
+          <div class="flavor">12 oz · 100% Arabica · small-batch</div>
+          <div class="tags">
+            <span class="tag">CHOCOLATE</span>
+            <span class="tag">TROPICAL FRUIT</span>
+            <span class="tag">SMOOTH BODY</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="band" id="club" aria-labelledby="club-h">
-  <div class="wrap" style="max-width:820px">
-    <h2 id="club-h">Castanon Club</h2>
-    <p class="intro" style="color:inherit">$5.95 a month for free delivery in Broward, Miami-Dade and Palm Beach, on up to 2 orders a month.</p>
-    <div class="row" style="margin-top:16px"><button class="btn red" type="button" id="club-join" disabled>Joining opens soon</button></div>
-    <p class="note">Paid monthly online by card through Stripe. Cancel anytime.</p>
-  </div>
-</section>
+    <section id="getting-it">
+      <div class="section-label">// DELIVERY MATRIX</div>
+      <h2>How you get it</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Free pickup</h3>
+          <p>Sunrise, Florida. We email the exact spot and window after you order.</p>
+        </div>
+        <div class="card">
+          <h3>Same-day / ship</h3>
+          <p>$7.95 flat. Order by 2 PM for same-day in Broward, Miami-Dade &amp; Palm Beach. Anywhere USA.</p>
+        </div>
+        <div class="card" id="club">
+          <h3>Castanon Club</h3>
+          <p>$5.95/mo → free delivery in South Florida (up to 2 orders). Opens soon.</p>
+          <button class="club-btn" type="button" id="club-join" disabled>Joining opens soon</button>
+        </div>
+      </div>
+    </section>
 
-<section class="band why" id="why">
-  <div class="wrap">
-    <h2>Why Castanon Café</h2>
-    <div class="grid3" id="why-list"></div>
-  </div>
-</section>
+    <section id="story">
+      <div class="story">
+        <div>
+          <div class="section-label">// ORIGIN STORY</div>
+          <h2>From the Andes to your door</h2>
+          <p>Peru grows some of the smoothest coffee in the world — high in the Andes — yet most of it disappears into blends.</p>
+          <p>Castanon Café keeps it single-origin so you actually taste Peru in every cup. Small batches. Crafted in Sunrise. Delivered across South Florida with Miami nights energy.</p>
+          <p style="font-family:'JetBrains Mono';font-size:0.8rem;color:var(--cyan);">Castañón = big chestnut tree. The color of a good roast.</p>
+        </div>
+        <div class="holo" style="padding:2.5rem;">
+          <div class="section-label" style="margin-bottom:1rem;">BREW PROTOCOL</div>
+          <p style="margin-bottom:1rem;"><strong style="color:var(--text);">Coffee maker</strong><br>2 tbsp ground per 6 oz water</p>
+          <p><strong style="color:var(--text);">Cold brew</strong><br>1 cup grounds : 4 cups water · 16 hrs fridge · strain</p>
+        </div>
+      </div>
+    </section>
 
-<section class="band" id="story">
-  <div class="wrap grid2" style="align-items:start">
-    <div>
-      <h2>From the Andes of Peru to your door</h2>
-      <p class="intro" style="color:inherit">Peru grows some of the smoothest coffee in the world, high in the Andes, yet most of it disappears into blends. Castanon Café keeps it single-origin, so you taste Peru in every cup.</p>
-      <p class="intro">Every bag is crafted in small batches and delivered across Broward, Miami-Dade and Palm Beach.</p>
-    </div>
-    <div class="card">
-      <h3>Brew it like we do</h3>
-      <ul style="margin:12px 0 0;padding-left:20px;display:grid;gap:8px">
-        <li><b>Coffee maker:</b> 2 tablespoons of ground coffee for every 6 oz of water.</li>
-        <li><b>Cold brew:</b> 1 cup of ground coffee to 4 cups of cold water, 16 hours in the fridge, then strain.</li>
-      </ul>
-    </div>
-  </div>
-</section>
+    <section style="text-align:center;padding-bottom:6rem;">
+      <div class="section-label">// FIRST ROAST</div>
+      <h2>Get the launch signal</h2>
+      <p style="color:var(--muted);max-width:420px;margin:0 auto 2rem;">Join the list. We’ll only email about Castanon Café. You can leave anytime.</p>
+      <a href="mailto:hello@castanoncafe.com?subject=Notify%20me%20when%20ordering%20opens" class="btn-primary">Notify me when ordering opens</a>
+    </section>
 
-<section class="band sub" id="news">
-  <div class="wrap" style="max-width:720px">
-    <h2>Get the first roast</h2>
-    <p class="intro">Join the list to hear the day ordering opens.</p>
-    <form id="news-form" class="row" style="margin-top:18px">
-      <label for="news-email" style="flex-basis:100%;font-size:14px;color:var(--soft)">Email</label>
-      <input id="news-email" type="email" autocomplete="email" required placeholder="you@example.com" style="flex:1 1 240px;min-height:46px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit">
-      <button class="btn red" type="submit" disabled>Sign-ups open at launch</button>
-    </form>
-    <p class="note">We'll only email about Castanon Café, and you can leave anytime.</p>
+    <footer>
+      <p>Castanon Café · Sunrise, Florida · Single-origin Peru</p>
+      <p>Questions? <a href="mailto:hello@castanoncafe.com">hello@castanoncafe.com</a></p>
+      <p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refunds.html">Refunds</a></p>
+      <p>© 2026 Castanon Café™ · RDCM NATION, INC. All rights reserved.</p>
+    </footer>
   </div>
-</section>
 
-<section class="band" id="our-name">
-  <div class="wrap" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,48px);align-items:center">
-    <svg viewBox="0 0 200 200" role="img" aria-label="A large chestnut tree" style="width:100%;max-width:260px">
-      <circle cx="100" cy="100" r="96" fill="var(--card)" stroke="var(--red)" stroke-width="4"/>
-      <rect x="92" y="110" width="16" height="60" rx="4" fill="#7a4a2a"/>
-      <path d="M100 128 L80 112 M100 138 L122 120" stroke="#7a4a2a" stroke-width="6" stroke-linecap="round"/>
-      <ellipse cx="100" cy="82" rx="62" ry="48" fill="#19c9c4"/>
-      <ellipse cx="70" cy="96" rx="30" ry="24" fill="#13a8a4"/>
-      <ellipse cx="132" cy="94" rx="30" ry="24" fill="#13a8a4"/>
-      <g fill="#8a4b25"><circle cx="84" cy="72" r="7"/><circle cx="116" cy="66" r="7"/><circle cx="104" cy="96" r="7"/><circle cx="70" cy="98" r="6"/><circle cx="136" cy="92" r="6"/></g>
-      <path d="M40 170 H160" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
-    </svg>
-    <div>
-      <h2>Our name</h2>
-      <p class="intro" style="color:inherit">Castañón means “big chestnut tree.” The family name began in northern Spain, among families who lived beside a great chestnut tree, and traveled to the Americas in the 1800s.</p>
-      <p class="intro">Chestnut brown is also the color of a good roast. Castanon Café carries that name forward with Peruvian coffee.</p>
-    </div>
-  </div>
-</section>
+  <script src="app.js?v=14"></script>
+  <script>
+  (function () {
+    var canvas = document.getElementById('field');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var gl = null;
+    try {
+      gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: false }) ||
+           canvas.getContext('experimental-webgl');
+    } catch (e) { gl = null; }
+    function fallback() { document.body.classList.add('no-gl'); }
+    if (!gl) { fallback(); return; }
 
-<footer class="band">
-  <div class="wrap">
-    <a class="logo" href="#top"><svg width="28" height="28" viewBox="50 20 200 200" aria-hidden="true"><circle cx="150" cy="120" r="92" fill="none" stroke="#19c9c4" stroke-width="14"/><path d="M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z" fill="#8a4b25"/><path d="M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z" fill="#c98a55"/><path d="M150 100 C136 125 164 150 150 186" fill="none" stroke="#ff3d9a" stroke-width="10" stroke-linecap="round"/></svg>Castanon Café</a>
-    <p>Peruvian coffee, delivered across Broward, Miami-Dade and Palm Beach. Questions? <a href="mailto:hello@castanoncafe.com">hello@castanoncafe.com</a></p>
-    <p class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refunds.html">Refunds</a></p>
-    <p class="small">© 2026 Castanon Café™ · RDCM NATION, INC. All rights reserved.</p>
-  </div>
-</footer>
-<script src="app.js?v=13"></script>
+    var small = Math.min(window.innerWidth, window.innerHeight) < 700;
+
+    var vs = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
+    var fs = [
+      '#ifdef GL_FRAGMENT_PRECISION_HIGH',
+      'precision highp float;',
+      '#else',
+      'precision mediump float;',
+      '#endif',
+      'uniform vec2 r; uniform float t;',
+      'float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+      'float n(vec2 p){ vec2 i = floor(p), f = fract(p);',
+      '  float a = h(i), b = h(i + vec2(1.0, 0.0)), c = h(i + vec2(0.0, 1.0)), d = h(i + vec2(1.0, 1.0));',
+      '  vec2 u = f * f * (3.0 - 2.0 * f);',
+      '  return mix(a, b, u.x) + (c - a) * u.y * (1.0 - u.x) + (d - b) * u.x * u.y; }',
+      'float fbm(vec2 p){ float v = 0.0, a = 0.5;',
+      '  for (int i = 0; i < ' + (small ? 3 : 5) + '; i++){ v += a * n(p); p *= 2.0; a *= 0.5; } return v; }',
+      'void main(){',
+      '  vec2 uv = gl_FragCoord.xy / r;',
+      '  vec2 p = uv * 3.0; p.x *= r.x / r.y;',
+      '  float s = t * 0.18;',
+      '  float n1 = fbm(p + vec2(s * 0.7, s * 0.4));',
+      '  float n2 = fbm(p * 1.6 - vec2(s * 0.5, -s * 0.3) + n1 * 0.8);',
+      '  float n3 = fbm(p * 2.4 + vec2(-s * 0.3, s * 0.6) + n2 * 0.6);',
+      '  float e = (n1 + n2 * 0.7 + n3 * 0.4) / 2.1;',
+      '  vec3 cy = vec3(0.0, 0.94, 1.0), mg = vec3(1.0, 0.18, 0.58), bg = vec3(0.02, 0.04, 0.12);',
+      '  vec3 c = mix(bg, cy, smoothstep(0.25, 0.75, e));',
+      '  c = mix(c, mg, smoothstep(0.55, 0.95, n2 * 0.8 + n3 * 0.4));',
+      '  float ln = sin((uv.y + s * 0.15) * 40.0 + e * 6.0) * 0.5 + 0.5;',
+      '  c += cy * ln * 0.04;',
+      '  c -= sin(uv.y * r.y * 1.5) * 0.02;',
+      '  float vig = 1.0 - smoothstep(0.4, 1.4, length(uv - 0.5) * 1.6);',
+      '  c *= vig * 0.95 + 0.05;',
+      '  c *= 0.42;',
+      '  gl_FragColor = vec4(max(c, vec3(0.0)), 1.0);',
+      '}'
+    ].join('\n');
+
+    function sh(type, src) {
+      var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { throw new Error(gl.getShaderInfoLog(s)); }
+      return s;
+    }
+    var prog, uR, uT;
+    try {
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link');
+    } catch (e) { fallback(); return; }
+
+    gl.useProgram(prog);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    uR = gl.getUniformLocation(prog, 'r');
+    uT = gl.getUniformLocation(prog, 't');
+
+    // Render below screen resolution: the field is soft, so this keeps phones cool.
+    var scale = small ? 0.4 : Math.min(window.devicePixelRatio || 1, 1.5) * 0.6;
+    function resize() {
+      var w = Math.max(1, Math.floor(window.innerWidth * scale));
+      var hgt = Math.max(1, Math.floor(window.innerHeight * scale));
+      if (canvas.width !== w || canvas.height !== hgt) {
+        canvas.width = w; canvas.height = hgt;
+        gl.viewport(0, 0, w, hgt);
+      }
+      gl.uniform2f(uR, w, hgt);
+    }
+    function draw(time) { gl.uniform1f(uT, time); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+
+    resize();
+    window.addEventListener('resize', function () { resize(); if (reduce || !running) draw(last); });
+
+    var start = performance.now(), last = 20.0, running = false, raf = 0, lastFrame = 0;
+    var frameGap = small ? 1000 / 30 : 1000 / 60;
+    function loop(now) {
+      raf = requestAnimationFrame(loop);
+      if (now - lastFrame < frameGap - 1) return;
+      lastFrame = now;
+      last = 20.0 + (now - start) / 1000;
+      draw(last);
+    }
+    function play() { if (!running && !reduce) { running = true; raf = requestAnimationFrame(loop); } }
+    function pause() { running = false; cancelAnimationFrame(raf); }
+
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); pause(); fallback(); });
+    document.addEventListener('visibilitychange', function () { document.hidden ? pause() : play(); });
+
+    draw(last);            // one still frame, which is all reduced-motion users get
+    if (!reduce) play();
+  })();
+  </script>
 </body>
 </html>
