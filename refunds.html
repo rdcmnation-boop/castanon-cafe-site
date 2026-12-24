@@ -1,9 +1,507 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Refund Policy | Castanon Café</title><meta name="description" content="Refund Policy for Castanon Café, a brand of RDCM NATION, INC. in Sunrise, Florida.">
-<link rel="canonical" href="https://castanoncafe.com/refunds.html"><style>body{margin:0;background:#fffdf9;color:#0a1f44;font:17px/1.7 "Helvetica Neue",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}@media(prefers-color-scheme:dark){body{background:#061430;color:#f3efe6}p,li{color:#d6dcea}}
-main{max-width:720px;margin:0 auto;padding:28px 20px 60px}h1{font:500 clamp(32px,5vw,44px)/1.15 "Playfair Display",Georgia,serif;margin:10px 0 4px}h2{font:500 22px/1.3 "Playfair Display",Georgia,serif;margin:28px 0 6px;color:#c9a96a}
-a{color:#c9a96a}ul{padding-left:20px}.top a{font-weight:600;text-decoration:none}.meta{font-size:14px;opacity:.75}footer{margin-top:40px;font-size:14px;opacity:.85}footer a{margin-right:14px}</style></head><body><main>
-<p class="top"><a href="index.html">&larr; Castanon Café</a></p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refund Policy | Castanon Café</title>
+  <meta name="description" content="Refund Policy for Castanon Café, a brand of RDCM NATION, INC. in Sunrise, Florida." />
+  <link rel="canonical" href="https://castanoncafe.com/refunds.html" />
+  <meta property="og:title" content="Castanon Café" />
+  <meta property="og:description" content="Smooth Peruvian coffee, delivered to your door." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='50 20 200 200'%3E%3Ccircle cx='150' cy='120' r='92' fill='none' stroke='%2319c9c4' stroke-width='14'/%3E%3Cpath d='M150 52 C206 52 220 110 210 140 C198 176 172 190 150 190 C128 190 102 176 90 140 C80 110 94 52 150 52Z' fill='%238a4b25'/%3E%3Cpath d='M100 98 C120 88 180 88 200 98 C196 76 176 56 150 56 C124 56 104 76 100 98Z' fill='%23c98a55'/%3E%3Cpath d='M150 100 C136 125 164 150 150 186' fill='none' stroke='%23ff3d9a' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070f;
+      --bg2: #0a0f1c;
+      --card: #0e1424;
+      --cyan: #00f0ff;
+      --magenta: #ff2d95;
+      --gold: #f0c14b;
+      --text: #e8f0ff;
+      --muted: #8b9bb8;
+      --border: rgba(0, 240, 255, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* WebGL energy field, fixed behind everything */
+    #field {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+    /* Plain fallback when WebGL is missing */
+    body.no-gl #field { display: none; }
+    body.no-gl {
+      background:
+        radial-gradient(ellipse 60% 40% at 80% 25%, rgba(0, 240, 255, 0.10), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 15% 75%, rgba(255, 45, 149, 0.08), transparent 70%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+
+    /* subtle scan + grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(0, 240, 255, 0.006) 2px,
+          rgba(0, 240, 255, 0.006) 4px
+        );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .wrap { position: relative; z-index: 2; }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 7, 15, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+    }
+    .nav-links { display: flex; gap: 1.75rem; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-right { display: flex; align-items: center; gap: 1.75rem; }
+    .menu-btn { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px;
+      background: rgba(5, 7, 15, 0.6); border: 1px solid var(--border); color: var(--text); cursor: pointer; }
+    .menu-btn .i-close { display: none; }
+    .menu-btn[aria-expanded="true"] .i-open { display: none; }
+    .menu-btn[aria-expanded="true"] .i-close { display: block; }
+    .mmenu { position: absolute; left: 0; right: 0; top: 100%; background: rgba(5, 7, 15, 0.96); border-bottom: 1px solid var(--border);
+      padding: 0.5rem 1.5rem 1rem; display: flex; flex-direction: column; }
+    .mmenu[hidden] { display: none; }
+    .mmenu a { color: var(--text); text-decoration: none; font-size: 1.05rem; padding: 0.7rem 0; }
+    .mmenu a:hover { color: var(--cyan); }
+    .cart-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;
+      background: linear-gradient(90deg, var(--magenta), #ff5eb0);
+      color: #fff !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      box-shadow: 0 0 20px rgba(255, 45, 149, 0.35);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 4rem 2rem 5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 20%;
+      right: -10%;
+      width: 55%;
+      height: 60%;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+    }
+    .badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 5.5vw, 4.1rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+      text-shadow: 0 2px 24px rgba(5, 7, 15, 0.8);
+    }
+    h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--cyan), #00c4d4);
+      color: #05070f;
+      padding: 0.95rem 1.9rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.6);
+    }
+    .btn-ghost {
+      background: rgba(5, 7, 15, 0.5);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.95rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .meta {
+      display: flex;
+      gap: 1.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .meta strong { color: var(--gold); }
+
+    /* Holographic product card */
+    .holo {
+      position: relative;
+      background: rgba(14, 20, 36, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow:
+        0 0 0 1px rgba(0, 240, 255, 0.08),
+        0 25px 50px -12px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .holo::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.08), transparent 50%, rgba(255, 45, 149, 0.06));
+      pointer-events: none;
+    }
+    .price-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+    .flavor {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--cyan);
+    }
+
+    /* sections */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--cyan);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 20px rgba(5, 7, 15, 0.8);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .card {
+      background: rgba(14, 20, 36, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .card:hover {
+      border-color: rgba(0, 240, 255, 0.4);
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.1);
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .story p { color: var(--muted); margin-bottom: 1rem; }
+    .story > div:first-child p { color: #a7b6d0; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: rgba(5, 7, 15, 0.7);
+    }
+
+
+    /* LANDING STAGE: bag, gold wordmark, beans */
+    .landing { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; text-align: center; position: relative; }
+    .stage { position: relative; height: clamp(380px, 62vw, 560px); margin: 0 auto 2.5rem; }
+    .wordmark .cup { display: inline-block; width: 0.62em; height: 0.62em; margin-left: 0.12em; vertical-align: -0.02em; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.9)); }
+    .stage .glow { position: absolute; left: 50%; top: 52%; width: 70%; height: 70%; transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, rgba(0,240,255,0.16), rgba(255,45,149,0.06) 45%, transparent 70%); pointer-events: none; }
+    .bag { position: absolute; left: 50%; bottom: 11%; transform: translateX(-50%); height: 86%; aspect-ratio: 430 / 572; container-type: inline-size; z-index: 1; }
+    .bag img { width: 100%; height: 100%; object-fit: cover; display: block;
+      -webkit-mask-image: radial-gradient(ellipse 50% 56% at 47% 52%, #000 55%, transparent 100%);
+              mask-image: radial-gradient(ellipse 50% 56% at 47% 52%, #000 55%, transparent 100%); }
+    .wordmark { position: absolute; left: 45%; top: 33%; transform: translateX(-50%); width: 56%; pointer-events: none; }
+    .wordmark .wm { font-family: 'Cinzel', Georgia, serif; font-weight: 700; line-height: 0.95; letter-spacing: 0.04em;
+      font-size: 2.2rem; font-size: 7.2cqw; letter-spacing: 0.02em;
+      background: linear-gradient(180deg, #fff1c2 0%, #f0c14b 38%, #b8862b 62%, #f4d27a 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.9)); opacity: 0.95; }
+    .wordmark .sub2 { margin-top: 0.7rem; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.6rem; font-size: 2.1cqw;
+      letter-spacing: 0.28em; color: #9fe9f2; opacity: 0.9; }
+    .wordmark .rule { display: block; width: 46%; height: 1px; margin: 0.55rem auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .stage .beans { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: max(100%, 760px); height: auto; max-width: none; pointer-events: none; z-index: 2; }
+    .stage::after { content: ''; position: absolute; left: 50%; bottom: 9%; width: 46%; height: 9%; transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.75), transparent 70%); pointer-events: none; z-index: 0; }
+    .stage { overflow: hidden; }
+    .landing h1 { margin-top: 0.5rem; }
+    .landing .sub { margin-left: auto; margin-right: auto; }
+    .landing .cta-row, .landing .meta { justify-content: center; flex-wrap: wrap; }
+    .roast { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+    @media (max-width: 900px) { .roast { grid-template-columns: 1fr; } }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 3rem; }
+      .sub { margin-left: auto; margin-right: auto; }
+      .cta-row { justify-content: center; }
+      .meta { justify-content: center; flex-wrap: wrap; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .story { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .nav-right { gap: 0.6rem; }
+      .menu-btn { display: inline-flex; }
+      nav { padding: 0.9rem 1.1rem; }
+      .logo { font-size: 0.9rem; letter-spacing: 0.04em; white-space: nowrap; gap: 0.55rem; }
+      .logo-mark { width: 24px; height: 24px; flex: none; }
+      .cart-btn { padding: 0.45rem 0.85rem; }
+    }
+    @media (min-width: 901px) { .mmenu { display: none !important; } }
+
+    .soon { position: relative; z-index: 3; text-align: center; padding: 0.55rem 1rem; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; letter-spacing: 0.06em; color: var(--text); background: rgba(255, 45, 149, 0.16); border-bottom: 1px solid rgba(255, 45, 149, 0.35); }
+    .soon a { color: var(--cyan); }
+    .club-btn { margin-top: 1rem; background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 0.55rem 1rem;
+      border-radius: 8px; font: 600 0.85rem 'Inter', sans-serif; }
+    .club-btn:not([disabled]) { color: #05070f; background: linear-gradient(90deg, var(--cyan), #00c4d4); cursor: pointer; }
+    footer a { color: var(--cyan); text-decoration: none; }
+    footer p + p { margin-top: 0.5rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .badge::before { animation: none; }
+      .btn-primary, .btn-primary:hover { transition: none; transform: none; }
+    }
+  
+    /* SHOP PAGE */
+    .shop-top { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: center; }
+    .shop-top img { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto;
+      -webkit-mask-image: radial-gradient(ellipse 50% 56% at 47% 52%, #000 55%, transparent 100%);
+              mask-image: radial-gradient(ellipse 50% 56% at 47% 52%, #000 55%, transparent 100%); }
+    .intro { color: var(--muted); font-size: 1.05rem; max-width: 560px; }
+    .trust { list-style: none; display: grid; gap: 0.6rem; margin: 1.5rem 0 0; color: var(--muted); font-size: 0.92rem; }
+    .trust li { padding-left: 1.1rem; position: relative; }
+    .trust li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+    .trust b { color: var(--text); }
+    .trust a, .note a { color: var(--cyan); }
+    .shop { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+    .shop .card { display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-start; }
+    .shop .card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.3rem; }
+    .price { font-family: 'Orbitron', sans-serif; font-size: 1.6rem; color: var(--gold); }
+    .shop label, .cart label { color: var(--muted); font-size: 0.9rem; display: grid; gap: 0.35rem; width: 100%; }
+    select { width: 100%; max-width: 100%; min-width: 0; font: inherit; padding: 0.65rem 0.8rem; border-radius: 10px; border: 1px solid var(--border); background: rgba(5,7,15,0.8); color: var(--text); min-height: 44px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border: 0; cursor: pointer; text-decoration: none;
+      background: linear-gradient(90deg, var(--cyan), #00c4d4); color: #05070f; padding: 0.8rem 1.5rem; border-radius: 8px;
+      font: 700 0.95rem 'Inter', sans-serif; box-shadow: 0 0 24px rgba(0, 240, 255, 0.35); }
+    .btn[disabled] { background: rgba(14, 20, 36, 0.9); color: var(--muted); box-shadow: none; border: 1px solid var(--border); cursor: not-allowed; }
+    .cart { margin-top: 2rem; max-width: 640px; }
+    .cart h3 { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; margin-bottom: 0.5rem; }
+    #cart-list { list-style: none; display: grid; gap: 0.6rem; margin: 0.75rem 0; }
+    #cart-list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.6rem; }
+    #cart-list small { color: var(--muted); }
+    .qty { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .qty button { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border); background: rgba(5,7,15,0.8); color: var(--text); font-size: 1.1rem; cursor: pointer; }
+    .total { display: flex; justify-content: space-between; margin-top: 0.75rem; font-weight: 600; }
+    .note { color: var(--muted); font-size: 0.85rem; margin-top: 0.6rem; }
+    .member { display: flex !important; grid-template-columns: none; align-items: center; gap: 0.6rem; margin-top: 0.9rem; color: var(--text) !important; }
+    .member input { width: 22px; height: 22px; accent-color: var(--cyan); flex: none; }
+    @media (max-width: 900px) { .shop-top { grid-template-columns: 1fr; text-align: center; } .intro { margin: 0 auto; } .trust { text-align: left; } }
+
+    /* LEGAL PAGES */
+    .legal { max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+    .legal .doc { background: rgba(14, 20, 36, 0.85); border: 1px solid var(--border); border-radius: 16px; padding: 2rem 1.75rem;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .legal h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin: 0.25rem 0 0.4rem; }
+    .legal .meta { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem; }
+    .legal h2 { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; color: var(--cyan); letter-spacing: 0.03em; margin: 1.8rem 0 0.5rem; }
+    .legal p, .legal li { color: #b4c1d8; font-size: 0.98rem; line-height: 1.7; }
+    .legal ul { padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+    .legal b { color: var(--text); }
+    .legal a { color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="soon" role="note">Our Peru Medium Roast is coming soon. <a href="shop.html">See the coffee</a> and check back for ordering.</div>
+    <nav>
+      <a href="index.html" class="logo">
+        <div class="logo-mark"></div>
+        CASTANON CAFÉ
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="shop.html">Shop</a>
+          <a href="index.html#story">Our story</a>
+          <a href="index.html#club">Club</a>
+        </div>
+        <a href="shop.html#cart" class="cart-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Cart (<span id="cart-count">0</span>)</a>
+        <button class="menu-btn" type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu">
+          <svg class="i-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="mmenu" id="mmenu" hidden>
+        <a href="shop.html">Shop</a>
+        <a href="index.html#story">Our story</a>
+        <a href="index.html#club">Club</a>
+      </div>
+    </nav>
+
+    <main class="legal"><div class="doc">
 <h1>Refund Policy</h1><p class="meta">Last updated: December 24, 2026</p>
 <h2>Our promise</h2>
 <p>If your coffee arrives damaged, wrong or not as described, we will make it right.</p>
@@ -17,5 +515,131 @@ a{color:#c9a96a}ul{padding-left:20px}.top a{font-weight:600;text-decoration:none
 <p>You can cancel before your next billing date and you will not be charged again. We do not refund part of a month already paid, except when the law requires it.</p>
 <h2>How refunds are paid</h2>
 <p>Refunds go back to the card or payment method you used, through Stripe. Your bank usually shows them within 5 to 10 business days.</p>
-<footer><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><br>© 2026 Castanon Café™ · RDCM NATION, INC. · Sunrise, Florida</footer>
-</main></body></html>
+    </div></main>
+
+    <footer>
+      <p>Castanon Café · Sunrise, Florida · Single-origin Peru</p>
+      <p>Questions? <a href="mailto:hello@castanoncafe.com">hello@castanoncafe.com</a></p>
+      <p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refunds.html">Refunds</a></p>
+      <p>© 2026 Castanon Café™ · RDCM NATION, INC. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="app.js?v=14"></script>
+  <script>
+  (function () {
+    var btn = document.getElementById('menu-btn'), menu = document.getElementById('mmenu');
+    function setMenu(open) { menu.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+    btn.addEventListener('click', function () { setMenu(menu.hidden); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  })();
+  (function () {
+    var canvas = document.getElementById('field');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var gl = null;
+    try {
+      gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: false }) ||
+           canvas.getContext('experimental-webgl');
+    } catch (e) { gl = null; }
+    function fallback() { document.body.classList.add('no-gl'); }
+    if (!gl) { fallback(); return; }
+
+    var small = Math.min(window.innerWidth, window.innerHeight) < 700;
+
+    var vs = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
+    var fs = [
+      '#ifdef GL_FRAGMENT_PRECISION_HIGH',
+      'precision highp float;',
+      '#else',
+      'precision mediump float;',
+      '#endif',
+      'uniform vec2 r; uniform float t;',
+      'float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+      'float n(vec2 p){ vec2 i = floor(p), f = fract(p);',
+      '  float a = h(i), b = h(i + vec2(1.0, 0.0)), c = h(i + vec2(0.0, 1.0)), d = h(i + vec2(1.0, 1.0));',
+      '  vec2 u = f * f * (3.0 - 2.0 * f);',
+      '  return mix(a, b, u.x) + (c - a) * u.y * (1.0 - u.x) + (d - b) * u.x * u.y; }',
+      'float fbm(vec2 p){ float v = 0.0, a = 0.5;',
+      '  for (int i = 0; i < ' + (small ? 3 : 5) + '; i++){ v += a * n(p); p *= 2.0; a *= 0.5; } return v; }',
+      'void main(){',
+      '  vec2 uv = gl_FragCoord.xy / r;',
+      '  vec2 p = uv * 3.0; p.x *= r.x / r.y;',
+      '  float s = t * 0.18;',
+      '  float n1 = fbm(p + vec2(s * 0.7, s * 0.4));',
+      '  float n2 = fbm(p * 1.6 - vec2(s * 0.5, -s * 0.3) + n1 * 0.8);',
+      '  float n3 = fbm(p * 2.4 + vec2(-s * 0.3, s * 0.6) + n2 * 0.6);',
+      '  float e = (n1 + n2 * 0.7 + n3 * 0.4) / 2.1;',
+      '  vec3 cy = vec3(0.0, 0.94, 1.0), mg = vec3(1.0, 0.18, 0.58), bg = vec3(0.02, 0.04, 0.12);',
+      '  vec3 c = mix(bg, cy, smoothstep(0.25, 0.75, e));',
+      '  c = mix(c, mg, smoothstep(0.55, 0.95, n2 * 0.8 + n3 * 0.4));',
+      '  float ln = sin((uv.y + s * 0.15) * 40.0 + e * 6.0) * 0.5 + 0.5;',
+      '  c += cy * ln * 0.04;',
+            '  float vig = 1.0 - smoothstep(0.4, 1.4, length(uv - 0.5) * 1.6);',
+      '  c *= vig * 0.95 + 0.05;',
+      '  c *= 0.42;',
+      '  gl_FragColor = vec4(max(c, vec3(0.0)), 1.0);',
+      '}'
+    ].join('\n');
+
+    function sh(type, src) {
+      var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { throw new Error(gl.getShaderInfoLog(s)); }
+      return s;
+    }
+    var prog, uR, uT;
+    try {
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link');
+    } catch (e) { fallback(); return; }
+
+    gl.useProgram(prog);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    uR = gl.getUniformLocation(prog, 'r');
+    uT = gl.getUniformLocation(prog, 't');
+
+    // Render below screen resolution: the field is soft, so this keeps phones cool.
+    var scale = small ? 0.4 : Math.min(window.devicePixelRatio || 1, 1.5) * 0.6;
+    function resize() {
+      var w = Math.max(1, Math.floor(window.innerWidth * scale));
+      var hgt = Math.max(1, Math.floor(window.innerHeight * scale));
+      if (canvas.width !== w || canvas.height !== hgt) {
+        canvas.width = w; canvas.height = hgt;
+        gl.viewport(0, 0, w, hgt);
+      }
+      gl.uniform2f(uR, w, hgt);
+    }
+    function draw(time) { gl.uniform1f(uT, time); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+
+    resize();
+    window.addEventListener('resize', function () { resize(); if (reduce || !running) draw(last); });
+
+    var start = performance.now(), last = 20.0, running = false, raf = 0, lastFrame = 0;
+    var frameGap = small ? 1000 / 30 : 1000 / 60;
+    function loop(now) {
+      raf = requestAnimationFrame(loop);
+      if (now - lastFrame < frameGap - 1) return;
+      lastFrame = now;
+      last = 20.0 + (now - start) / 1000;
+      draw(last);
+    }
+    function play() { if (!running && !reduce) { running = true; raf = requestAnimationFrame(loop); } }
+    function pause() { running = false; cancelAnimationFrame(raf); }
+
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); pause(); fallback(); });
+    document.addEventListener('visibilitychange', function () { document.hidden ? pause() : play(); });
+
+    draw(last);            // one still frame, which is all reduced-motion users get
+    if (!reduce) play();
+  })();
+  </script>
+</body>
+</html>
