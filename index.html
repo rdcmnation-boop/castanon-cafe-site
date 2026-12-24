@@ -112,7 +112,19 @@
       transition: color 0.2s;
     }
     .nav-links a:hover { color: var(--cyan); }
+    .nav-right { display: flex; align-items: center; gap: 1.75rem; }
+    .menu-btn { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px;
+      background: rgba(5, 7, 15, 0.6); border: 1px solid var(--border); color: var(--text); cursor: pointer; }
+    .menu-btn .i-close { display: none; }
+    .menu-btn[aria-expanded="true"] .i-open { display: none; }
+    .menu-btn[aria-expanded="true"] .i-close { display: block; }
+    .mmenu { position: absolute; left: 0; right: 0; top: 100%; background: rgba(5, 7, 15, 0.96); border-bottom: 1px solid var(--border);
+      padding: 0.5rem 1.5rem 1rem; display: flex; flex-direction: column; }
+    .mmenu[hidden] { display: none; }
+    .mmenu a { color: var(--text); text-decoration: none; font-size: 1.05rem; padding: 0.7rem 0; }
+    .mmenu a:hover { color: var(--cyan); }
     .cart-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
       background: linear-gradient(90deg, var(--magenta), #ff5eb0);
       color: #fff !important;
       padding: 0.45rem 1.1rem;
@@ -387,7 +399,11 @@
       .grid-3 { grid-template-columns: 1fr; }
       .story { grid-template-columns: 1fr; }
       .nav-links { display: none; }
+      .nav-right { gap: 0.6rem; }
+      .menu-btn { display: inline-flex; }
+      nav { padding: 0.9rem 1.1rem; }
     }
+    @media (min-width: 901px) { .mmenu { display: none !important; } }
 
     .soon { position: relative; z-index: 3; text-align: center; padding: 0.55rem 1rem; font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem; letter-spacing: 0.06em; color: var(--text); background: rgba(255, 45, 149, 0.16); border-bottom: 1px solid rgba(255, 45, 149, 0.35); }
@@ -413,11 +429,22 @@
         <div class="logo-mark"></div>
         CASTANON CAFÉ
       </a>
-      <div class="nav-links">
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="shop.html">Shop</a>
+          <a href="#story">Our story</a>
+          <a href="#club">Club</a>
+        </div>
+        <a href="shop.html" class="cart-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Cart (<span id="cart-count">0</span>)</a>
+        <button class="menu-btn" type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu">
+          <svg class="i-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="mmenu" id="mmenu" hidden>
         <a href="shop.html">Shop</a>
         <a href="#story">Our story</a>
         <a href="#club">Club</a>
-        <a href="shop.html" class="cart-btn">Cart (<span id="cart-count">0</span>)</a>
       </div>
     </nav>
 
@@ -619,6 +646,13 @@
 
   <script src="app.js?v=14"></script>
   <script>
+  (function () {
+    var btn = document.getElementById('menu-btn'), menu = document.getElementById('mmenu');
+    function setMenu(open) { menu.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+    btn.addEventListener('click', function () { setMenu(menu.hidden); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  })();
   (function () {
     var canvas = document.getElementById('field');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
