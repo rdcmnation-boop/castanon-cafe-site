@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://castanoncafe.com/sitemap.xml
